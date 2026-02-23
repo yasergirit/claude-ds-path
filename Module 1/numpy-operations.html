@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Operations</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #fef3c7 50%, #fef08a 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(234, 179, 8, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #eab308; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #facc15; }
+        h1 { color: #eab308; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #eab308; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(234, 179, 8, 0.08), rgba(250, 204, 21, 0.05)); border-left: 4px solid #eab308; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #eab308; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #eab308; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="numpy-arrays.html" class="back-link">← Previous</a>
+                    <a href="pandas-basics.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🚀 NumPy Operations</h1>
+            <p class="subtitle">Broadcasting, linear algebra and advanced operations</p>
+            
+            <h2>📡 Broadcasting</h2>
+            <p><strong>Broadcasting</strong> is the ability to perform mathematical operations on arrays with different shapes. NumPy automatically expands smaller arrays.</p>
+            
+            <h3>Basic Broadcasting Rules</h3>
+            <div class="highlight-box">
+                <p><strong>Broadcasting Rules:</strong></p>
+                <ol>
+                    <li>Shapes are compared from right to left</li>
+                    <li>Dimensions are compatible if equal or one is 1</li>
+                    <li>Dimension of size 1 is stretched to match the other</li>
+                </ol>
+            </div>
+            
+            <pre><code># Scalar with array
+arr = np.array([1, 2, 3, 4])
+result = arr + 10  # 10 added to each element
+print(result)  # [11 12 13 14]
+
+# 1D array with 2D array
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])  # (2, 3)
+b = np.array([10, 20, 30])  # (3,)
+
+result = a + b  # b added to each row
+print(result)
+# [[11 22 33]
+#  [14 25 36]]
+
+# Column operation
+c = np.array([[10],
+              [20]])  # (2, 1)
+result = a + c  # c added to each column
+print(result)
+# [[11 12 13]
+#  [24 25 26]]</code></pre>
+            
+            <h3>Broadcasting Examples</h3>
+            <pre><code># Example 1: Normalization
+data = np.array([[1, 2, 3],
+                 [4, 5, 6],
+                 [7, 8, 9]])
+
+# Subtract mean of each column
+mean = data.mean(axis=0)  # [4. 5. 6.]
+normalized = data - mean
+print(normalized)
+# [[-3. -3. -3.]
+#  [ 0.  0.  0.]
+#  [ 3.  3.  3.]]
+
+# Example 2: Scaling
+std = data.std(axis=0)  # [2.449 2.449 2.449]
+scaled = (data - mean) / std
+print(scaled)
+
+# Example 3: Row operation
+row_sum = data.sum(axis=1, keepdims=True)  # [[6], [15], [24]]
+percentages = (data / row_sum) * 100
+print(percentages)
+# [[16.67 33.33 50.]
+#  [26.67 33.33 40.]
+#  [29.17 33.33 37.5]]</code></pre>
+            
+            <h2>🎯 Universal Functions (ufuncs)</h2>
+            <p>NumPy's fast, vectorized functions.</p>
+            
+            <h3>Mathematical Functions</h3>
+            <pre><code>arr = np.array([1, 4, 9, 16, 25])
+
+# Square root
+print(np.sqrt(arr))  # [1. 2. 3. 4. 5.]
+
+# Exponential
+print(np.exp(arr))   # [e^1, e^4, e^9, ...]
+
+# Logarithm
+print(np.log(arr))   # [0. 1.386 2.197 2.772 3.218]
+print(np.log10(arr)) # Base 10
+
+# Absolute value
+negative = np.array([-1, -2, 3, -4])
+print(np.abs(negative))  # [1 2 3 4]
+
+# Trigonometric
+angles = np.array([0, 30, 45, 60, 90])
+radians = np.deg2rad(angles)  # Degrees → Radians
+print(np.sin(radians))
+print(np.cos(radians))
+print(np.tan(radians))
+
+# Rounding
+values = np.array([1.2, 2.5, 3.7, 4.9])
+print(np.round(values))    # [1. 2. 4. 5.]
+print(np.floor(values))    # [1. 2. 3. 4.]
+print(np.ceil(values))     # [2. 3. 4. 5.]</code></pre>
+            
+            <h3>Comparison Operations</h3>
+            <pre><code>a = np.array([1, 2, 3, 4, 5])
+b = np.array([1, 2, 0, 4, 6])
+
+print(a == b)  # [ True  True False  True False]
+print(a > b)   # [False False  True False False]
+print(a < b)   # [False False False False  True]
+
+# Logical operations
+print(np.logical_and(a > 2, a < 5))  # [False False  True  True False]
+print(np.logical_or(a < 2, a > 4))   # [ True False False False  True]
+print(np.logical_not(a > 3))         # [ True  True  True False False]</code></pre>
+            
+            <h2>📊 Aggregate and Statistical Functions</h2>
+            
+            <pre><code>data = np.array([[1, 2, 3, 4],
+                 [5, 6, 7, 8],
+                 [9, 10, 11, 12]])
+
+# Basic statistics
+print(data.sum())       # 78
+print(data.mean())      # 6.5
+print(data.std())       # 3.452
+print(data.var())       # 11.917
+print(data.min())       # 1
+print(data.max())       # 12
+
+# Axis-wise
+print(data.sum(axis=0))    # Column sums: [15 18 21 24]
+print(data.mean(axis=1))   # Row means: [2.5 6.5 10.5]
+
+# Cumulative operations
+print(data.cumsum())       # Cumulative sum
+# [ 1  3  6 10 15 21 28 36 45 55 66 78]
+
+print(data.cumprod(axis=1))  # Row-wise cumulative product
+# [[   1    2    6   24]
+#  [   5   30  210 1680]
+#  [   9   90  990 11880]]
+
+# Percentiles
+print(np.percentile(data, 25))   # 25th percentile: 3.75
+print(np.percentile(data, 50))   # Median: 6.5
+print(np.percentile(data, 75))   # 75th percentile: 9.25
+
+# Median
+print(np.median(data))  # 6.5
+
+# Correlation
+a = np.array([1, 2, 3, 4, 5])
+b = np.array([2, 4, 5, 4, 5])
+print(np.corrcoef(a, b))  # Correlation matrix</code></pre>
+            
+            <h2>🔗 Array Concatenation</h2>
+            
+            <h3>Concatenate - Sequential Joining</h3>
+            <pre><code>a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+# Vertical concatenation (axis=0, add rows)
+vertical = np.concatenate([a, b], axis=0)
+print(vertical)
+# [[1 2]
+#  [3 4]
+#  [5 6]
+#  [7 8]]
+
+# Horizontal concatenation (axis=1, add columns)
+horizontal = np.concatenate([a, b], axis=1)
+print(horizontal)
+# [[1 2 5 6]
+#  [3 4 7 8]]</code></pre>
+            
+            <h3>Stack - Add New Dimension</h3>
+            <pre><code>a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+
+# vstack - vertical stack
+vstacked = np.vstack([a, b])
+print(vstacked)
+# [[1 2 3]
+#  [4 5 6]]
+
+# hstack - horizontal stack
+hstacked = np.hstack([a, b])
+print(hstacked)  # [1 2 3 4 5 6]
+
+# stack - new dimension
+stacked = np.stack([a, b])
+print(stacked)
+# [[1 2 3]
+#  [4 5 6]]
+
+stacked_axis1 = np.stack([a, b], axis=1)
+print(stacked_axis1)
+# [[1 4]
+#  [2 5]
+#  [3 6]]</code></pre>
+            
+            <h2>✂️ Array Splitting</h2>
+            
+            <pre><code>arr = np.arange(12).reshape(3, 4)
+print(arr)
+# [[ 0  1  2  3]
+#  [ 4  5  6  7]
+#  [ 8  9 10 11]]
+
+# Horizontal split (split columns)
+left, right = np.hsplit(arr, 2)
+print(left)
+# [[0 1]
+#  [4 5]
+#  [8 9]]
+
+print(right)
+# [[ 2  3]
+#  [ 6  7]
+#  [10 11]]
+
+# Vertical split (split rows)
+top, mid, bottom = np.vsplit(arr, 3)
+print(top)    # [[0 1 2 3]]
+print(mid)    # [[4 5 6 7]]
+print(bottom) # [[8 9 10 11]]</code></pre>
+            
+            <h2>🔢 Linear Algebra</h2>
+            
+            <h3>Matrix Multiplication</h3>
+            <pre><code>A = np.array([[1, 2],
+              [3, 4]])
+B = np.array([[5, 6],
+              [7, 8]])
+
+# Element-wise multiplication (*)
+elementwise = A * B
+print(elementwise)
+# [[ 5 12]
+#  [21 32]]
+
+# Matrix multiplication (@)
+matrix_mult = A @ B  # or np.dot(A, B)
+print(matrix_mult)
+# [[19 22]
+#  [43 50]]
+
+# Dot product
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+print(np.dot(a, b))  # 32 (1*4 + 2*5 + 3*6)</code></pre>
+            
+            <h3>Matrix Operations</h3>
+            <pre><code>matrix = np.array([[1, 2],
+                   [3, 4]])
+
+# Transpose
+print(matrix.T)
+# [[1 3]
+#  [2 4]]
+
+# Determinant
+det = np.linalg.det(matrix)
+print(det)  # -2.0
+
+# Inverse
+inv = np.linalg.inv(matrix)
+print(inv)
+# [[-2.   1. ]
+#  [ 1.5 -0.5]]
+
+# Verify: A @ A_inv = I
+print(matrix @ inv)
+# [[1. 0.]
+#  [0. 1.]]
+
+# Eigenvalues and Eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(matrix)
+print(eigenvalues)   # [-0.372  5.372]
+print(eigenvectors)  # Eigenvectors
+
+# Matrix rank
+rank = np.linalg.matrix_rank(matrix)
+print(rank)  # 2
+
+# Trace (diagonal sum)
+trace = np.trace(matrix)
+print(trace)  # 5 (1 + 4)</code></pre>
+            
+            <h3>System of Equations (Ax = b)</h3>
+            <pre><code># System of equations:
+# 2x + 3y = 8
+# 4x + 5y = 14
+
+A = np.array([[2, 3],
+              [4, 5]])
+b = np.array([8, 14])
+
+# Solution
+x = np.linalg.solve(A, b)
+print(x)  # [1. 2.]
+
+# Verify
+print(A @ x)  # [8. 14.]</code></pre>
+            
+            <h2>🎲 Copy vs View</h2>
+            
+            <pre><code>original = np.array([1, 2, 3, 4, 5])
+
+# View - shares same memory
+view = original[1:4]
+view[0] = 999
+print(original)  # [1 999 3 4 5] - changed!
+
+# Copy - new memory space
+original = np.array([1, 2, 3, 4, 5])
+copy = original[1:4].copy()
+copy[0] = 999
+print(original)  # [1 2 3 4 5] - unchanged
+
+# Check if view or copy
+print(view.base is original)  # True - view
+print(copy.base is original)  # False - copy</code></pre>
+            
+            <div class="tip">
+                <strong>⚠️ Warning:</strong> Slicing returns a view. Use <code>.copy()</code> if you don't want to modify the original!
+            </div>
+            
+            <h2>🔍 where() - Conditional Selection</h2>
+            
+            <pre><code># Basic usage
+arr = np.array([1, 2, 3, 4, 5, 6])
+result = np.where(arr > 3, arr, 0)  # Keep if > 3, else 0
+print(result)  # [0 0 0 4 5 6]
+
+# if-else like
+scores = np.array([45, 67, 89, 52, 78])
+labels = np.where(scores >= 60, 'Pass', 'Fail')
+print(labels)  # ['Fail' 'Pass' 'Pass' 'Fail' 'Pass']
+
+# Multiple conditions
+grades = np.where(scores >= 85, 'A',
+                  np.where(scores >= 70, 'B',
+                          np.where(scores >= 60, 'C', 'F')))
+print(grades)  # ['F' 'C' 'A' 'F' 'B']
+
+# Return indices
+indices = np.where(arr > 3)
+print(indices)  # (array([3, 4, 5]),)
+print(arr[indices])  # [4 5 6]</code></pre>
+            
+            <h2>🔄 Distance Calculation with Broadcasting</h2>
+            
+            <pre><code># Euclidean distance
+points = np.array([[1, 2],
+                   [3, 4],
+                   [5, 6]])  # 3 points
+
+# Distance between all pairs
+# Using broadcasting
+diff = points[:, np.newaxis, :] - points[np.newaxis, :, :]
+# Shape: (3, 3, 2)
+
+distances = np.sqrt((diff ** 2).sum(axis=2))
+print(distances)
+# [[0.     2.828  5.657]
+#  [2.828  0.     2.828]
+#  [5.657  2.828  0.   ]]
+
+# Manhattan distance
+manhattan = np.abs(diff).sum(axis=2)
+print(manhattan)
+# [[0. 4. 8.]
+#  [4. 0. 4.]
+#  [8. 4. 0.]]</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> E-commerce customer segmentation</p>
+                <pre><code>np.random.seed(42)
+
+# 1000 customers data
+n_customers = 1000
+purchase_amount = np.random.normal(500, 200, n_customers)  # Purchase amount
+visit_frequency = np.random.poisson(5, n_customers)        # Visit frequency
+days_since_last = np.random.exponential(30, n_customers)   # Days since last visit
+
+# Combine data
+data = np.column_stack([purchase_amount, visit_frequency, days_since_last])
+
+# Normalization (without sklearn)
+mean = data.mean(axis=0)
+std = data.std(axis=0)
+normalized = (data - mean) / std
+
+# RFM Score calculation (Recency, Frequency, Monetary)
+# Recency: days since last visit (lower is better)
+# Frequency: visit frequency (higher is better)
+# Monetary: purchase amount (higher is better)
+
+recency_score = np.where(days_since_last < 30, 5,
+                         np.where(days_since_last < 60, 4,
+                                 np.where(days_since_last < 90, 3,
+                                         np.where(days_since_last < 120, 2, 1))))
+
+frequency_score = np.where(visit_frequency > 8, 5,
+                           np.where(visit_frequency > 6, 4,
+                                   np.where(visit_frequency > 4, 3,
+                                           np.where(visit_frequency > 2, 2, 1))))
+
+monetary_score = np.where(purchase_amount > 700, 5,
+                          np.where(purchase_amount > 600, 4,
+                                  np.where(purchase_amount > 500, 3,
+                                          np.where(purchase_amount > 400, 2, 1))))
+
+rfm_score = recency_score + frequency_score + monetary_score
+
+# Segmentation
+segments = np.where(rfm_score >= 13, 'VIP',
+                    np.where(rfm_score >= 10, 'Loyal',
+                            np.where(rfm_score >= 7, 'Potential', 'Risk')))
+
+# Results
+print(f"VIP customers: {(segments == 'VIP').sum()}")
+print(f"Loyal customers: {(segments == 'Loyal').sum()}")
+print(f"Potential customers: {(segments == 'Potential').sum()}")
+print(f"Risk customers: {(segments == 'Risk').sum()}")
+
+# Segment averages
+for segment in ['VIP', 'Loyal', 'Potential', 'Risk']:
+    mask = segments == segment
+    avg_purchase = purchase_amount[mask].mean()
+    avg_frequency = visit_frequency[mask].mean()
+    avg_recency = days_since_last[mask].mean()
+    print(f"\n{segment} Segment:")
+    print(f"  Average purchase: ${avg_purchase:.2f}")
+    print(f"  Average visits: {avg_frequency:.1f}")
+    print(f"  Average recency: {avg_recency:.1f} days")</code></pre>
+            </div>
+            
+            <h2>💡 Best Practices</h2>
+            
+            <ul>
+                <li><strong>Use broadcasting</strong> - Avoid loops</li>
+                <li><strong>Understand axis parameter</strong> - 0=row, 1=column</li>
+                <li><strong>Use keepdims</strong> - Keep dimensions for broadcasting</li>
+                <li><strong>Use np.where()</strong> - For conditional operations</li>
+                <li><strong>Know view/copy difference</strong> - Use .copy() for safety</li>
+                <li><strong>Use @ for linear algebra</strong> - * is element-wise</li>
+                <li><strong>Prefer ufuncs</strong> - Built-in functions are optimized</li>
+            </ul>
+            
+            <pre><code># ❌ Bad - loop normalization
+for i in range(len(data)):
+    for j in range(len(data[0])):
+        data[i][j] = (data[i][j] - mean[j]) / std[j]
+
+# ✅ Good - broadcasting
+normalized = (data - mean) / std
+
+# ❌ Bad - keepdims=False (default)
+mean = data.mean(axis=0)  # Shape: (3,)
+# Broadcasting issues possible
+
+# ✅ Good - keepdims=True
+mean = data.mean(axis=0, keepdims=True)  # Shape: (1, 3)
+# Broadcasting safe</code></pre>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li><strong>Broadcasting:</strong> Operations on different shaped arrays</li>
+                <li><strong>ufuncs:</strong> Vectorized fast functions</li>
+                <li><strong>Aggregate:</strong> sum, mean, std, min, max</li>
+                <li><strong>Concatenate/Stack:</strong> Combine arrays</li>
+                <li><strong>Split:</strong> Divide arrays</li>
+                <li><strong>Linear Algebra:</strong> @, dot, det, inv, eig</li>
+                <li><strong>where():</strong> Conditional selection and modification</li>
+                <li><strong>Copy vs View:</strong> Memory management</li>
+                <li>High-performance array operations with NumPy</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('. lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

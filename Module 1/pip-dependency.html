@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pip ve Dependency Management | pip and Dependency Management</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        .command-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .command-table th, .command-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .command-table th { background: #0d9488; color: white; font-weight: 600; }
+        .command-table tr:nth-child(even) { background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="virtual-environment.html" class="back-link">← Previous</a>
+                    <a href="requirements.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>📦 pip and Dependency Management</h1>
+            <p class="subtitle">Manage Python packages professionally</p>
+            
+            <h2>📌 What is pip?</h2>
+            <p><strong>pip</strong> (Pip Installs Packages) is Python's official package manager. You can easily download and manage thousands of open-source libraries from the PyPI (Python Package Index) repository.</p>
+            
+            <div class="highlight-box">
+                <h3>🎯 The Importance of pip</h3>
+                <p>Data Science projects use hundreds of libraries like pandas, numpy, and scikit-learn. With pip, you can install and update these libraries with a single command.</p>
+            </div>
+            
+            <h2>⚙️ Basic pip Commands</h2>
+            
+            <table class="command-table">
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>pip install package_name</code></td><td>Install package</td></tr>
+                    <tr><td><code>pip uninstall package_name</code></td><td>Remove package</td></tr>
+                    <tr><td><code>pip list</code></td><td>List installed packages</td></tr>
+                    <tr><td><code>pip show package_name</code></td><td>Show package details</td></tr>
+                    <tr><td><code>pip freeze</code></td><td>List installed packages with version numbers</td></tr>
+                </tbody>
+            </table>
+            
+            <h2>🚀 Common Usage Examples</h2>
+            
+            <h3>1. Install Single Package</h3>
+            <pre><code>pip install pandas</code></pre>
+            
+            <h3>2. Install Multiple Packages</h3>
+            <pre><code>pip install pandas numpy matplotlib seaborn</code></pre>
+            
+            <h3>3. Install Specific Version</h3>
+            <pre><code># Exact version
+pip install pandas==1.5.3
+
+# Minimum version
+pip install numpy>=1.20.0
+
+# Version range
+pip install scikit-learn>=1.0,<1.3</code></pre>
+            
+            <h3>4. Install from requirements.txt</h3>
+            <pre><code>pip install -r requirements.txt</code></pre>
+            
+            <h3>5. Update Package</h3>
+            <pre><code>pip install --upgrade pandas</code></pre>
+            
+            <h2>🛡️ Security Tips</h2>
+            
+            <div class="tip">
+                <strong>⚠️ Warning:</strong> Anyone can upload packages to PyPI. Be careful when installing packages from untrusted sources.
+            </div>
+            
+            <ul>
+                <li>Make sure you spell the package name correctly</li>
+                <li>Prefer popular and up-to-date packages</li>
+                <li>Check for security vulnerabilities: <code>pip install safety</code></li>
+            </ul>
+            
+            <h2>⚠️ Common Errors</h2>
+            
+            <h3>1. pip Command Not Found</h3>
+            <pre><code>python -m pip install --upgrade pip</code></pre>
+            
+            <h3>2. Version Conflict</h3>
+            <pre><code>pip install package-a==1.0.0
+pip install package-b==2.0.0</code></pre>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 40px 0;">
+            <div>
+                <div style="text-align: center; font-weight: 600; color: #0d9488; margin-bottom: 15px;">📚 Training Navigation</div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="virtual-environment.html" class="back-link">← Previous: Virtual Environment</a>
+                    <a href="requirements.html" class="back-link">Next: requirements.txt →</a>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('training-lang') || 'tr';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('training-lang', lang);
+            updateContent();
+        }
+        
+        function updateContent() {document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            const langBtn = Array.from(document.querySelectorAll('.lang-btn')).find(btn => 
+                btn.textContent.includes(currentLang.toUpperCase())
+            );
+            if (langBtn) langBtn.classList.add('active');
+        }
+        
+        updateContent();
+    </script>
+</body>
+</html>

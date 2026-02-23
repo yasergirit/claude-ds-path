@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDE Installation | IDE Kurulumu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: center; border: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; border-bottom: 2px solid #0d9488; }
+        td:first-child, th:first-child { text-align: left; }
+        tr:nth-child(even) { background: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: flex-end;">
+                    <a href="virtual-environment.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🛠️ IDE Installation</h1>
+            <p class="subtitle">Choosing a Python development environment - PyCharm, VS Code, and Jupyter comparison</p>
+            
+            <h2>📌 Introduction</h2>
+            <p>To write code in Python, you can use a simple text editor, but a more professional environment called <strong>IDE (Integrated Development Environment)</strong> is preferred. IDEs provide tools that speed up coding, offer debugging features, and simplify project management.</p>
+            
+            <div class="highlight-box">
+                <h3>🎯 Why Do I Need an IDE?</h3>
+                <ul>
+                    <li><strong>Speed:</strong> Write faster with code completion and IntelliSense</li>
+                    <li><strong>Error Detection:</strong> Instant warnings as you code</li>
+                    <li><strong>Debugging:</strong> Finding and fixing bugs becomes much easier</li>
+                    <li><strong>Convenience:</strong> Version control, terminal, and other tools integrated</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.05)); border-left-color: #3b82f6;">
+                <h3>⚡ For This Course Exercises: Pyodide-Based Python Environment</h3>
+                <p>While discussing IDE selection on this page, the course includes an embedded <strong>Python environment (Interactive Playground)</strong> for practice and code examples. This environment uses <strong>Pyodide</strong>, a WebAssembly-based Python runtime that runs directly in your browser.</p>
+                <p style="margin-top: 10px;"><strong>In Other Words:</strong> To run example codes and practice exercises in the course, you don't need to install any IDE! You can simply click the "Try it" buttons on the training pages and write and run the code directly in your browser. Libraries like NumPy and Pandas are pre-loaded.</p>
+            </div>
+
+            <p><strong>Now we'll examine three powerful IDEs in detail. All are completely free and powerful. The choice is entirely up to your preferences and needs.</strong></p>
+
+            <h2>🔄 Three Main Development Environments</h2>
+
+            <h3>1️⃣ PyCharm Community Edition</h3>
+            <div class="highlight-box">
+                <h3>📝 General Information</h3>
+                <ul>
+                    <li><strong>Developer:</strong> JetBrains</li>
+                    <li><strong>License:</strong> Free and Open Source</li>
+                    <li><strong>File Size:</strong> ~300 MB</li>
+                    <li><strong>Speed:</strong> Startup can be a bit longer but very stable</li>
+                    <li><strong>Platform:</strong> Windows, macOS, Linux</li>
+                </ul>
+            </div>
+            
+            <h3>🎯 Advantages:</h3>
+            <ul>
+                <li><strong>Professional IDE Experience:</strong> All core features of PyCharm Professional</li>
+                <li><strong>Intelligent Code Completion:</strong> PyCharm's famous IntelliSense - contextual suggestions</li>
+                <li><strong>Powerful Debugging:</strong> Step through code, inspect variables, add breakpoints</li>
+                <li><strong>Python-Focused:</strong> Optimized for Python, other languages limited</li>
+                <li><strong>Web Framework Support:</strong> Special hints for Django, Flask, etc.</li>
+                <li><strong>Refactoring Tools:</strong> Safe structural refactoring for large changes</li>
+                <li><strong>Test Support:</strong> Built-in unit test tools</li>
+                <li><strong>Git/Version Control:</strong> Direct integration with GitHub, GitLab, Bitbucket</li>
+            </ul>
+
+            <h3>⚠️ Disadvantages:</h3>
+            <ul>
+                <li><strong>Heavy:</strong> Requires more RAM and CPU than VS Code (~2-3 GB recommended)</li>
+                <li><strong>Startup Speed:</strong> First launch can take 10-20 seconds</li>
+                <li><strong>Limited Features:</strong> No Jupyter and database tools from Professional Edition</li>
+                <li><strong>Learning Curve:</strong> Configuration can be complex</li>
+            </ul>
+
+            <h3>💻 Installation:</h3>
+            <ol>
+                <li>Download <a href="https://www.jetbrains.com/pycharm/download/" target="_blank">PyCharm Community Edition</a></li>
+                <li>Run the installer for your OS</li>
+                <li>Follow installation wizard with "Next"</li>
+                <li>Select color theme on first launch (Darcula recommended)</li>
+            </ol>
+
+            <div class="tip">
+                <strong>💡 Ideal For:</strong> Large Python projects, professional debugging, Python-only work.
+            </div>
+
+            <h3>2️⃣ Visual Studio Code (VS Code)</h3>
+            <div class="highlight-box">
+                <h3>📝 General Information</h3>
+                <ul>
+                    <li><strong>Developer:</strong> Microsoft</li>
+                    <li><strong>License:</strong> Free and Open Source</li>
+                    <li><strong>File Size:</strong> ~50 MB (very lightweight)</li>
+                    <li><strong>Speed:</strong> Very fast, opens instantly</li>
+                    <li><strong>Platform:</strong> Windows, macOS, Linux (web version available)</li>
+                </ul>
+            </div>
+            
+            <h3>🎯 Advantages:</h3>
+            <ul>
+                <li><strong>Lightweight:</strong> Minimal resources - works on low-RAM computers</li>
+                <li><strong>Massive Extension Ecosystem:</strong> 50,000+ extensions - Python, Jupyter, Linters, etc.</li>
+                <li><strong>Multi-Language Support:</strong> 50+ languages with syntax highlighting</li>
+                <li><strong>Integrated Terminal:</strong> Run commands directly from IDE</li>
+                <li><strong>IntelliSense:</strong> Microsoft's powerful code completion</li>
+                <li><strong>Remote Development:</strong> Code on remote computers via SSH</li>
+                <li><strong>Git Integration:</strong> Built-in version control</li>
+                <li><strong>Web Version:</strong> Code in github.dev via browser</li>
+                <li><strong>Active Community:</strong> Thousands of resources for support</li>
+            </ul>
+
+            <h3>⚠️ Disadvantages:</h3>
+            <ul>
+                <li><strong>Fewer Built-in Features:</strong> Compared to PyCharm; but customizable with extensions</li>
+                <li><strong>Extension Selection:</strong> Need to find right extensions for best experience</li>
+                <li><strong>Debugging Configuration:</strong> Debugging may require setup</li>
+                <li><strong>Learning Curve:</strong> Many options can be overwhelming</li>
+            </ul>
+
+            <h3>💻 Installation and Extensions:</h3>
+            <ol>
+                <li>Download and install <a href="https://code.visualstudio.com/" target="_blank">VS Code</a></li>
+                <li>Install <strong>Python Extension</strong> (by Microsoft)</li>
+                <li>Install <strong>Pylance</strong> extension (better IntelliSense)</li>
+                <li>Install <strong>Jupyter</strong> extension (for .ipynb files)</li>
+            </ol>
+
+            <div class="tip">
+                <strong>💡 Ideal For:</strong> Lightweight environment, multiple languages, low resources, web + Python.
+            </div>
+
+            <h3>3️⃣ Jupyter Notebook / JupyterLab</h3>
+            <div class="highlight-box">
+                <h3>📝 General Information</h3>
+                <ul>
+                    <li><strong>Developer:</strong> Project Jupyter</li>
+                    <li><strong>License:</strong> Free and Open Source</li>
+                    <li><strong>File Size:</strong> ~50 MB (pip installation)</li>
+                    <li><strong>Format:</strong> Browser-based web interface</li>
+                    <li><strong>Platform:</strong> Everywhere - Windows, macOS, Linux, Cloud, Docker</li>
+                </ul>
+            </div>
+
+            <h3>🎯 Advantages:</h3>
+            <ul>
+                <li><strong>Interactive Structure:</strong> Write and run code cells separately</li>
+                <li><strong>Instant Visualization:</strong> Graphs and results appear immediately</li>
+                <li><strong>Markdown Support:</strong> Add explanations in Markdown - documentation included</li>
+                <li><strong>Perfect for Data Analysis:</strong> Ideal for ML experiments, data exploration</li>
+                <li><strong>Learning-Friendly:</strong> Write step-by-step and see results instantly</li>
+                <li><strong>Shareability:</strong> Upload to GitHub, view in nbviewer</li>
+                <li><strong>Portability:</strong> Runs anywhere Python is installed</li>
+                <li><strong>Rich Media Support:</strong> Embed images, videos, HTML, LaTeX formulas</li>
+            </ul>
+
+            <h3>⚠️ Disadvantages:</h3>
+            <ul>
+                <li><strong>Not for Production:</strong> Not ideal for real applications</li>
+                <li><strong>Complex Git Control:</strong> .ipynb files are JSON, Git diff hard to read</li>
+                <li><strong>Limited Debugging:</strong> Error debugging is basic</li>
+                <li><strong>Missing Project Management:</strong> Folder structure management difficult</li>
+                <li><strong>Cell Order Dependency:</strong> Cells can run in any order, variables can get confused</li>
+                <li><strong>Not a Real IDE:</strong> Web interface, not a full IDE</li>
+            </ul>
+
+            <h3>💻 Installation and Getting Started:</h3>
+            <ol>
+                <li>Open Terminal/CMD</li>
+                <li>Run <code>pip install jupyter jupyterlab</code></li>
+                <li>Run <code>jupyter notebook</code> or <code>jupyter lab</code></li>
+                <li>Browser opens automatically (http://localhost:8888)</li>
+                <li>Create new notebook: "New" → "Python 3"</li>
+            </ol>
+
+            <div class="tip">
+                <strong>💡 Ideal For:</strong> Data analysis, ML experimentation, educational materials, interactive coding.
+            </div>
+
+            <h2>📊 Comparison Table</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>PyCharm</th>
+                    <th>VS Code</th>
+                    <th>Jupyter</th>
+                </tr>
+                <tr>
+                    <td><strong>💰 Price</strong></td>
+                    <td>✅ Free</td>
+                    <td>✅ Free</td>
+                    <td>✅ Free</td>
+                </tr>
+                <tr>
+                    <td><strong>💾 Size</strong></td>
+                    <td>~300 MB</td>
+                    <td>~50 MB</td>
+                    <td>~50 MB</td>
+                </tr>
+                <tr>
+                    <td><strong>⚡ Lightweight</strong></td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td><strong>🐍 Python Features</strong></td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td><strong>🐛 Debugging</strong></td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                    <td>⭐⭐</td>
+                </tr>
+                <tr>
+                    <td><strong>📊 Interactive Analysis</strong></td>
+                    <td>⭐⭐⭐</td>
+                    <td>⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td><strong>🔧 Easy Install</strong></td>
+                    <td>✅ Very Easy</td>
+                    <td>✅ Very Easy</td>
+                    <td>✅ Very Easy</td>
+                </tr>
+                <tr>
+                    <td><strong>📦 Startup Speed</strong></td>
+                    <td>⭐⭐</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td><strong>🌍 Multi-Language</strong></td>
+                    <td>Limited</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                    <td>Python/Julia</td>
+                </tr>
+            </table>
+
+            <h2>🎓 How Should I Choose?</h2>
+            <p><strong>This choice is entirely up to you. Each is ideal for different purposes:</strong></p>
+
+            <div class="highlight-box">
+                <h3>✅ Choose PyCharm If:</h3>
+                <ul>
+                    <li>You'll develop large Python projects</li>
+                    <li>You need professional debugging</li>
+                    <li>You have sufficient system resources</li>
+                    <li>You'll use only Python</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>✅ Choose VS Code If:</h3>
+                <ul>
+                    <li>You want a lightweight, fast environment</li>
+                    <li>You'll use multiple programming languages</li>
+                    <li>You have a low-resource computer</li>
+                    <li>You want high customization</li>
+                    <li>You do web development alongside Python</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>✅ Choose Jupyter If:</h3>
+                <ul>
+                    <li>You'll do data analysis and exploration</li>
+                    <li>You'll experiment with ML models</li>
+                    <li>You'll prepare educational materials</li>
+                    <li>You prefer interactive coding</li>
+                    <li>You want to see results immediately</li>
+                </ul>
+            </div>
+
+            <h2>💡 Professional Tip</h2>
+            <p><strong>Best Practice:</strong> Most professional developers use all of them!</p>
+            <ul>
+                <li><strong>Quick data analysis:</strong> Jupyter Notebook</li>
+                <li><strong>Large projects:</strong> PyCharm</li>
+                <li><strong>Quick edits:</strong> VS Code</li>
+            </ul>
+
+            <h2>🎯 Final Word and Freedom Message</h2>
+            <p style="margin-top: 20px; border-left: 4px solid #0d9488; padding-left: 16px; color: #0d9488; font-weight: 600; font-size: 1.1rem;">You are completely <strong>free to choose your development environment</strong>. All three options are free, powerful, and professional. What matters most is to choose the tool you prefer and start learning Python. As you advance, you may find yourself using multiple tools in combination - and that's completely normal!</p>
+        </div>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #e2e8f0;">
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 40px 0;">
+            <div>
+                <div style="text-align: center; font-weight: 600; color: #0d9488; margin-bottom: 15px;">📚 Training Navigation</div>
+                <div style="display: flex; justify-content: center;">
+                    <a href="virtual-environment.html" class="back-link">Next Training: Virtual Environment →</a>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('training-lang') || 'tr';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('training-lang', lang);
+            updateContent();
+        }
+        
+        function updateContent() {document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            const langBtn = Array.from(document.querySelectorAll('.lang-btn')).find(btn => 
+                btn.textContent.includes(currentLang.toUpperCase())
+            );
+            if (langBtn) langBtn.classList.add('active');
+        }
+        
+        updateContent();
+    </script>
+</body>
+</html>

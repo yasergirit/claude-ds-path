@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonksiyonlar | Functions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="loops.html" class="back-link">← Previous</a>
+                    <a href="lambda.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>⚡ Functions</h1>
+            <p class="subtitle">Creating reusable code blocks</p>
+            
+            <h2>📌 What is a Function?</h2>
+            <p>Functions are reusable code blocks that perform specific tasks. They improve code readability, reduce repetition, and make maintenance easier.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Basic Structure</h3>
+                <pre><code>def function_name(parameters):
+    """Docstring - describes the function"""
+    # Code block
+    return result</code></pre>
+            </div>
+            
+            <h2>🔨 Simple Function Definition</h2>
+            <pre><code># Function without parameters
+def greet():
+    print("Hello World!")
+
+greet()  # Function call
+# Output: Hello World!
+
+# Function with parameters
+def greet_name(name):
+    print(f"Hello {name}!")
+
+greet_name("John")
+# Output: Hello John!</code></pre>
+            
+            <h2>🎯 Return Statement</h2>
+            <p>Use <code>return</code> to return a value from a function.</p>
+            
+            <pre><code># Function that returns value
+def add(a, b):
+    result = a + b
+    return result
+
+total = add(5, 3)
+print(total)  # Output: 8
+
+# Return multiple values
+def calculate(a, b):
+    sum_val = a + b
+    diff = a - b
+    prod = a * b
+    return sum_val, diff, prod
+
+s, d, p = calculate(10, 5)
+print(f"Sum: {s}, Diff: {d}, Product: {p}")
+# Output: Sum: 15, Diff: 5, Product: 50</code></pre>
+            
+            <div class="tip">
+                <strong>💡 Tip:</strong> Functions without return statement automatically return <code>None</code>.
+            </div>
+            
+            <h2>📝 Parameters and Arguments</h2>
+            
+            <h3>1. Positional Parameters</h3>
+            <pre><code>def full_name(first, last):
+    return f"{first} {last}"
+
+print(full_name("John", "Doe"))
+# Output: John Doe</code></pre>
+            
+            <h3>2. Default Parameters</h3>
+            <pre><code>def greet(name, message="Hello"):
+    return f"{message}, {name}!"
+
+print(greet("John"))  # Uses default value
+# Output: Hello, John!
+
+print(greet("John", "Good morning"))
+# Output: Good morning, John!</code></pre>
+            
+            <h3>3. Keyword Arguments</h3>
+            <pre><code>def user_info(name, age, city):
+    return f"{name}, {age} years old, lives in {city}"
+
+# Order doesn't matter
+print(user_info(age=25, city="New York", name="John"))
+# Output: John, 25 years old, lives in New York</code></pre>
+            
+            <h3>4. *args (Variable Positional Arguments)</h3>
+            <pre><code>def add_all(*numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+
+print(add_all(1, 2, 3))  # Output: 6
+print(add_all(1, 2, 3, 4, 5))  # Output: 15
+print(add_all(10, 20))  # Output: 30</code></pre>
+            
+            <h3>5. **kwargs (Variable Keyword Arguments)</h3>
+            <pre><code>def user_profile(**info):
+    for key, value in info.items():
+        print(f"{key}: {value}")
+
+user_profile(name="John", age=25, city="New York", job="Engineer")
+# Output:
+# name: John
+# age: 25
+# city: New York
+# job: Engineer</code></pre>
+            
+            <h3>6. Combining All</h3>
+            <pre><code>def detailed_function(required, default="default", *args, **kwargs):
+    print(f"Required: {required}")
+    print(f"Default: {default}")
+    print(f"Args: {args}")
+    print(f"Kwargs: {kwargs}")
+
+detailed_function("required_value", "custom", 1, 2, 3, name="John", age=25)
+# Output:
+# Required: required_value
+# Default: custom
+# Args: (1, 2, 3)
+# Kwargs: {'name': 'John', 'age': 25}</code></pre>
+            
+            <h2>📚 Docstring (Documentation)</h2>
+            <p>String describing the function, viewable with <code>help()</code>.</p>
+            
+            <pre><code>def calculate_area(length, width):
+    """
+    Calculates the area of a rectangle.
+    
+    Parameters:
+        length (float): Length of the rectangle
+        width (float): Width of the rectangle
+    
+    Returns:
+        float: Area of the rectangle
+    
+    Example:
+        >>> calculate_area(5, 3)
+        15
+    """
+    return length * width
+
+# View docstring
+print(calculate_area.__doc__)
+help(calculate_area)</code></pre>
+            
+            <h2>🌍 Scope</h2>
+            
+            <h3>Local vs Global Scope</h3>
+            <pre><code># Global variable
+x = 10
+
+def function():
+    # Local variable
+    y = 5
+    print(f"Inside: x={x}, y={y}")
+
+function()
+# Output: Inside: x=10, y=5
+
+print(f"Outside: x={x}")
+# print(y)  # ERROR! y is defined inside function</code></pre>
+            
+            <h3>Global Keyword</h3>
+            <pre><code>counter = 0
+
+def increment():
+    global counter
+    counter += 1
+
+increment()
+increment()
+print(counter)  # Output: 2</code></pre>
+            
+            <div class="tip">
+                <strong>⚠️ Warning:</strong> Using parameters and return is better practice than modifying global variables.
+            </div>
+            
+            <h2>🔄 Recursive Functions</h2>
+            <p>Functions that call themselves.</p>
+            
+            <pre><code># Calculate factorial
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # Output: 120
+
+# Fibonacci
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+print([fibonacci(i) for i in range(8)])
+# Output: [0, 1, 1, 2, 3, 5, 8, 13]</code></pre>
+            
+            <h2>💡 Lambda Functions (Basics)</h2>
+            <p>Single-line anonymous functions.</p>
+            
+            <pre><code># Normal function
+def square(x):
+    return x ** 2
+
+# With lambda
+square_lambda = lambda x: x ** 2
+
+print(square(5))  # Output: 25
+print(square_lambda(5))  # Output: 25
+
+# Multiple parameters
+add = lambda a, b: a + b
+print(add(3, 7))  # Output: 10</code></pre>
+            
+            <h2>🎯 Higher-Order Functions</h2>
+            <p>Functions that take functions as parameters or return functions.</p>
+            
+            <pre><code># Taking function as parameter
+def apply(function, value):
+    return function(value)
+
+def double(x):
+    return x * 2
+
+print(apply(double, 5))  # Output: 10
+
+# Returning function
+def create_multiplier(n):
+    def multiplier(x):
+        return x * n
+    return multiplier
+
+triple = create_multiplier(3)
+print(triple(5))  # Output: 15</code></pre>
+            
+            <h2>🔧 Working with Built-in Functions</h2>
+            
+            <h3>map() - Apply function to all elements</h3>
+            <pre><code>numbers = [1, 2, 3, 4, 5]
+squares = list(map(lambda x: x**2, numbers))
+print(squares)  # Output: [1, 4, 9, 16, 25]</code></pre>
+            
+            <h3>filter() - Filter elements by condition</h3>
+            <pre><code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(even_numbers)  # Output: [2, 4, 6, 8, 10]</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> E-commerce discount calculation system</p>
+                <pre><code>def calculate_discount(price, discount_rate=0, membership="normal"):
+    """
+    Applies discount to product price.
+    
+    Parameters:
+        price (float): Original product price
+        discount_rate (float): Discount rate (0-1)
+        membership (str): Membership type
+    
+    Returns:
+        float: Discounted price
+    """
+    # Base discount
+    discounted = price * (1 - discount_rate)
+    
+    # Membership discount
+    membership_discounts = {
+        "normal": 0,
+        "silver": 0.05,
+        "gold": 0.10,
+        "platinum": 0.15
+    }
+    
+    member_discount = membership_discounts.get(membership, 0)
+    discounted *= (1 - member_discount)
+    
+    return round(discounted, 2)
+
+def calculate_shipping(total, city="New York"):
+    """Calculates shipping cost."""
+    if total >= 150:
+        return 0  # Free shipping
+    
+    shipping_costs = {
+        "New York": 15,
+        "Los Angeles": 20,
+        "Chicago": 20,
+        "Other": 25
+    }
+    
+    return shipping_costs.get(city, shipping_costs["Other"])
+
+def calculate_cart(*products, membership="normal", city="New York", **coupons):
+    """
+    Calculates cart total.
+    
+    *products: (price, discount_rate) tuples
+    membership: Membership type
+    city: Delivery city
+    **coupons: Extra coupon codes
+    """
+    total = 0
+    
+    print("=== CART DETAILS ===")
+    for i, (price, discount) in enumerate(products, 1):
+        discounted = calculate_discount(price, discount, membership)
+        print(f"Product {i}: ${price} → ${discounted}")
+        total += discounted
+    
+    # Coupon check
+    if coupons.get("coupon_code") == "EXTRA10":
+        extra_discount = total * 0.10
+        total -= extra_discount
+        print(f"Coupon discount: -${extra_discount:.2f}")
+    
+    # Shipping
+    shipping = calculate_shipping(total, city)
+    print(f"Shipping: ${shipping}")
+    
+    final_total = total + shipping
+    print(f"\n=== TOTAL: ${final_total:.2f} ===")
+    
+    return final_total
+
+# Usage
+calculate_cart(
+    (100, 0.20),
+    (200, 0.10),
+    (50, 0),
+    membership="gold",
+    city="Chicago",
+    coupon_code="EXTRA10"
+)</code></pre>
+            </div>
+            
+            <h2>⚡ Best Practices</h2>
+            <ul>
+                <li><strong>Single Responsibility:</strong> Each function should do one thing</li>
+                <li><strong>Naming:</strong> Function name should clearly state what it does (use verbs)</li>
+                <li><strong>Write Docstrings:</strong> Add descriptions to every function</li>
+                <li><strong>Keep Short:</strong> Functions shouldn't exceed 20-30 lines</li>
+                <li><strong>Avoid Side Effects:</strong> Don't modify global variables</li>
+                <li><strong>Pure Functions:</strong> Same input should always give same output</li>
+                <li><strong>Don't Use Mutable Defaults:</strong> Use <code>def func(items=None):</code> instead of <code>def func(items=[]):</code></li>
+            </ul>
+            
+            <pre><code># ❌ Bad
+def func(items=[]):
+    items.append(1)
+    return items
+
+print(func())  # [1]
+print(func())  # [1, 1] - Unexpected!
+
+# ✅ Good
+def func(items=None):
+    if items is None:
+        items = []
+    items.append(1)
+    return items
+
+print(func())  # [1]
+print(func())  # [1] - Correct!</code></pre>
+            
+            <h2>🎯 Type Hints (Python 3.5+)</h2>
+            <pre><code>def add(a: int, b: int) -> int:
+    """Adds two numbers."""
+    return a + b
+
+def combine_name(first: str, last: str) -> str:
+    """Combines first and last name."""
+    return f"{first} {last}"
+
+from typing import List, Dict, Optional
+
+def calculate_average(numbers: List[float]) -> float:
+    """Calculates average of numbers."""
+    return sum(numbers) / len(numbers)
+
+def find_user(id: int) -> Optional[Dict[str, str]]:
+    """Returns user info or None."""
+    # Returns None if user not found
+    return None</code></pre>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li>Define functions with <code>def</code></li>
+                <li>Return values with <code>return</code></li>
+                <li>Parameters: positional, default, *args, **kwargs</li>
+                <li>Document functions with docstrings</li>
+                <li>Scope: local and global variables</li>
+                <li>Recursive functions call themselves</li>
+                <li>Lambda: single-line anonymous functions</li>
+                <li>Higher-order: functions that take or return functions</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

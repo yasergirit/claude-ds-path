@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy Arrays</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #fef3c7 50%, #fef08a 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(234, 179, 8, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #eab308; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #facc15; }
+        h1 { color: #eab308; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #eab308; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(234, 179, 8, 0.08), rgba(250, 204, 21, 0.05)); border-left: 4px solid #eab308; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #eab308; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #eab308; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="generators.html" class="back-link">← Previous</a>
+                    <a href="numpy-operations.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🔢 NumPy Arrays</h1>
+            <p class="subtitle">Numerical Python - Foundation library for data science</p>
+            
+            <h2>📌 What is NumPy?</h2>
+            <p><strong>NumPy</strong> (Numerical Python) is Python's fundamental library for scientific computing. It provides multi-dimensional arrays and high-performance mathematical operations.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Why Use NumPy?</h3>
+                <ul>
+                    <li><strong>Speed:</strong> Written in C, 50-100x faster than Python lists</li>
+                    <li><strong>Memory efficiency:</strong> Uses less memory</li>
+                    <li><strong>Vectorization:</strong> Operations without loops</li>
+                    <li><strong>Broadcasting:</strong> Operations on different shaped arrays</li>
+                    <li><strong>Ecosystem:</strong> Foundation for Pandas, Matplotlib, Scikit-learn</li>
+                </ul>
+            </div>
+            
+            <h2>🚀 Installation</h2>
+            <pre><code># Install via pip
+pip install numpy
+
+# Import
+import numpy as np
+
+# Version check
+print(np.__version__)  # 1.24.3</code></pre>
+            
+            <h2>📊 Creating Arrays</h2>
+            
+            <h3>1. From Lists/Tuples</h3>
+            <pre><code>import numpy as np
+
+# 1D array
+arr1 = np.array([1, 2, 3, 4, 5])
+print(arr1)  # [1 2 3 4 5]
+print(type(arr1))  # <class 'numpy.ndarray'>
+
+# 2D array (matrix)
+arr2 = np.array([[1, 2, 3], 
+                 [4, 5, 6]])
+print(arr2)
+# [[1 2 3]
+#  [4 5 6]]
+
+# 3D array
+arr3 = np.array([[[1, 2], [3, 4]], 
+                 [[5, 6], [7, 8]]])
+print(arr3.shape)  # (2, 2, 2)</code></pre>
+            
+            <h3>2. Using Special Functions</h3>
+            <pre><code># zeros - array of zeros
+zeros = np.zeros((3, 4))
+print(zeros)
+# [[0. 0. 0. 0.]
+#  [0. 0. 0. 0.]
+#  [0. 0. 0. 0.]]
+
+# ones - array of ones
+ones = np.ones((2, 3))
+print(ones)
+# [[1. 1. 1.]
+#  [1. 1. 1.]]
+
+# full - fill with specific value
+filled = np.full((2, 2), 7)
+print(filled)
+# [[7 7]
+#  [7 7]]
+
+# eye - identity matrix
+identity = np.eye(3)
+print(identity)
+# [[1. 0. 0.]
+#  [0. 1. 0.]
+#  [0. 0. 1.]]
+
+# arange - range-like
+range_arr = np.arange(0, 10, 2)  # start, stop, step
+print(range_arr)  # [0 2 4 6 8]
+
+# linspace - evenly spaced numbers
+evenly = np.linspace(0, 1, 5)  # start, stop, count
+print(evenly)  # [0.   0.25 0.5  0.75 1.  ]
+
+# random - random numbers
+random_arr = np.random.rand(3, 3)  # 0-1 range
+print(random_arr)</code></pre>
+            
+            <h2>🔍 Array Attributes</h2>
+            <pre><code>arr = np.array([[1, 2, 3, 4],
+                [5, 6, 7, 8],
+                [9, 10, 11, 12]])
+
+print(arr.ndim)      # Number of dimensions: 2
+print(arr.shape)     # Shape: (3, 4) - 3 rows, 4 columns
+print(arr.size)      # Total elements: 12
+print(arr.dtype)     # Data type: int64
+print(arr.itemsize)  # Element size (bytes): 8
+print(arr.nbytes)    # Total bytes: 96</code></pre>
+            
+            <h2>🎨 Data Types (dtype)</h2>
+            <pre><code># Integer types
+int8 = np.array([1, 2, 3], dtype=np.int8)      # -128 to 127
+int16 = np.array([1, 2, 3], dtype=np.int16)    # -32768 to 32767
+int32 = np.array([1, 2, 3], dtype=np.int32)    # -2^31 to 2^31-1
+int64 = np.array([1, 2, 3], dtype=np.int64)    # -2^63 to 2^63-1
+
+# Float types
+float32 = np.array([1.5, 2.5], dtype=np.float32)
+float64 = np.array([1.5, 2.5], dtype=np.float64)  # default
+
+# Boolean
+bool_arr = np.array([True, False, True], dtype=bool)
+
+# String
+str_arr = np.array(['a', 'b', 'c'], dtype='U10')  # Unicode 10 char
+
+# Type conversion
+x = np.array([1.5, 2.7, 3.9])
+y = x.astype(int)
+print(y)  # [1 2 3]</code></pre>
+            
+            <h2>✂️ Indexing and Slicing</h2>
+            
+            <h3>1D Array Indexing</h3>
+            <pre><code>arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[0])     # 10 - first element
+print(arr[-1])    # 50 - last element
+print(arr[1:4])   # [20 30 40] - slice
+print(arr[::2])   # [10 30 50] - every 2nd element
+print(arr[::-1])  # [50 40 30 20 10] - reverse</code></pre>
+            
+            <h3>2D Array Indexing</h3>
+            <pre><code>arr = np.array([[1, 2, 3, 4],
+                [5, 6, 7, 8],
+                [9, 10, 11, 12]])
+
+# Single element
+print(arr[0, 0])   # 1 - first row, first column
+print(arr[1, 2])   # 7 - second row, third column
+
+# Row selection
+print(arr[0])      # [1 2 3 4] - first row
+print(arr[0, :])   # [1 2 3 4] - explicit notation
+
+# Column selection
+print(arr[:, 0])   # [1 5 9] - first column
+print(arr[:, 1:3]) # Second and third columns
+# [[ 2  3]
+#  [ 6  7]
+#  [10 11]]
+
+# Sub-matrix
+print(arr[0:2, 1:3])
+# [[2 3]
+#  [6 7]]</code></pre>
+            
+            <h3>Boolean Indexing</h3>
+            <pre><code>arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+# Conditional selection
+evens = arr[arr % 2 == 0]
+print(evens)  # [2 4 6 8 10]
+
+large = arr[arr > 5]
+print(large)  # [6 7 8 9 10]
+
+# Multiple conditions (& = AND, | = OR)
+between = arr[(arr > 3) & (arr < 8)]
+print(between)  # [4 5 6 7]</code></pre>
+            
+            <h3>Fancy Indexing</h3>
+            <pre><code>arr = np.array([10, 20, 30, 40, 50])
+
+# Selection with index list
+selected = arr[[0, 2, 4]]
+print(selected)  # [10 30 50]
+
+# For 2D
+arr2d = np.array([[1, 2], [3, 4], [5, 6]])
+print(arr2d[[0, 2]])  # 1st and 3rd rows
+# [[1 2]
+#  [5 6]]</code></pre>
+            
+            <h2>🔄 Reshape and Transpose</h2>
+            
+            <pre><code># Reshape - change shape
+arr = np.arange(12)
+print(arr)  # [ 0  1  2  3  4  5  6  7  8  9 10 11]
+
+reshaped = arr.reshape(3, 4)
+print(reshaped)
+# [[ 0  1  2  3]
+#  [ 4  5  6  7]
+#  [ 8  9 10 11]]
+
+# -1 for automatic calculation
+auto = arr.reshape(2, -1)  # 2 rows, columns auto
+print(auto)
+# [[ 0  1  2  3  4  5]
+#  [ 6  7  8  9 10 11]]
+
+# flatten - convert to 1D
+flat = reshaped.flatten()
+print(flat)  # [ 0  1  2  3  4  5  6  7  8  9 10 11]
+
+# ravel - like flatten but returns view
+ravel = reshaped.ravel()
+
+# Transpose - swap rows/columns
+matrix = np.array([[1, 2, 3],
+                   [4, 5, 6]])
+print(matrix.T)
+# [[1 4]
+#  [2 5]
+#  [3 6]]</code></pre>
+            
+            <h2>🔢 Mathematical Operations</h2>
+            
+            <h3>Element-wise</h3>
+            <pre><code>a = np.array([1, 2, 3, 4])
+b = np.array([10, 20, 30, 40])
+
+# Basic operations
+print(a + b)   # [11 22 33 44]
+print(a - b)   # [-9 -18 -27 -36]
+print(a * b)   # [10 40 90 160]
+print(a / b)   # [0.1 0.1 0.1 0.1]
+print(a ** 2)  # [1 4 9 16]
+
+# Scalar operations
+print(a + 10)  # [11 12 13 14]
+print(a * 2)   # [2 4 6 8]</code></pre>
+            
+            <h3>Aggregate Functions</h3>
+            <pre><code>arr = np.array([[1, 2, 3],
+                [4, 5, 6]])
+
+print(arr.sum())      # 21 - sum
+print(arr.mean())     # 3.5 - mean
+print(arr.std())      # 1.707... - standard deviation
+print(arr.var())      # 2.916... - variance
+print(arr.min())      # 1 - minimum
+print(arr.max())      # 6 - maximum
+
+# Axis-wise (0=row, 1=column)
+print(arr.sum(axis=0))   # [5 7 9] - column sums
+print(arr.sum(axis=1))   # [6 15] - row sums
+
+print(arr.mean(axis=0))  # [2.5 3.5 4.5] - column means</code></pre>
+            
+            <h2>📊 Sorting and Searching</h2>
+            <pre><code>arr = np.array([3, 1, 4, 1, 5, 9, 2, 6])
+
+# Sort
+sorted_arr = np.sort(arr)
+print(sorted_arr)  # [1 1 2 3 4 5 6 9]
+
+# Return indices
+index = np.argsort(arr)
+print(index)  # [1 3 6 0 2 4 7 5]
+
+# Max/min index
+print(np.argmax(arr))  # 5 - index of max
+print(np.argmin(arr))  # 1 - index of min
+
+# Unique values
+unique = np.unique(arr)
+print(unique)  # [1 2 3 4 5 6 9]
+
+# Count values
+values, counts = np.unique(arr, return_counts=True)
+print(dict(zip(values, counts)))  # {1: 2, 2: 1, 3: 1, ...}</code></pre>
+            
+            <h2>🎲 Random Numbers</h2>
+            <pre><code># Uniform distribution (0-1 range)
+rand = np.random.rand(3, 3)
+
+# Normal distribution (mean=0, std=1)
+normal = np.random.randn(3, 3)
+
+# Integer
+randint = np.random.randint(1, 100, size=(3, 3))  # 1-100 range
+
+# Choice from values
+choices = np.random.choice([10, 20, 30, 40], size=5)
+
+# Shuffle
+arr = np.arange(10)
+np.random.shuffle(arr)
+print(arr)
+
+# Seed - reproducibility
+np.random.seed(42)
+print(np.random.rand(3))  # Always same result</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> Student grades analysis</p>
+                <pre><code># Student grades (100 students, 5 courses)
+np.random.seed(42)
+grades = np.random.randint(40, 100, size=(100, 5))
+
+# First 5 students
+print("First 5 students' grades:")
+print(grades[:5])
+
+# Each student's average
+student_avg = grades.mean(axis=1)
+print(f"\nFirst student's average: {student_avg[0]:.2f}")
+
+# Each course's average
+course_avg = grades.mean(axis=0)
+print(f"\nCourse averages: {course_avg}")
+
+# Top student
+top_student = np.argmax(student_avg)
+print(f"\nTop student: #{top_student}, Average: {student_avg[top_student]:.2f}")
+
+# Grades above 70
+high_grades = grades[grades >= 70]
+print(f"\nNumber of grades above 70: {len(high_grades)}")
+
+# Pass/Fail (below 50 fails)
+failed_count = (grades < 50).sum(axis=1)  # Per student
+failing_students = (failed_count > 0).sum()
+print(f"Students failing at least 1 course: {failing_students}")
+
+# Standard deviation (grade distribution)
+std_dev = grades.std(axis=0)
+print(f"\nStandard deviation per course: {std_dev}")
+print(f"Most variable course: Course {np.argmax(std_dev) + 1}")</code></pre>
+            </div>
+            
+            <h2>⚡ Python List vs NumPy</h2>
+            
+            <div class="highlight-box">
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Python List</th>
+                        <th>NumPy Array</th>
+                    </tr>
+                    <tr>
+                        <td>Data Type</td>
+                        <td>Mixed types</td>
+                        <td>Single type (homogeneous)</td>
+                    </tr>
+                    <tr>
+                        <td>Speed</td>
+                        <td>Slow</td>
+                        <td>50-100x faster</td>
+                    </tr>
+                    <tr>
+                        <td>Memory</td>
+                        <td>Uses more</td>
+                        <td>Efficient</td>
+                    </tr>
+                    <tr>
+                        <td>Dimensions</td>
+                        <td>1D</td>
+                        <td>Multi-dimensional</td>
+                    </tr>
+                    <tr>
+                        <td>Operations</td>
+                        <td>Requires loops</td>
+                        <td>Vectorized</td>
+                    </tr>
+                    <tr>
+                        <td>Broadcasting</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h2>💡 Best Practices</h2>
+            
+            <ul>
+                <li><strong>Use vectorization</strong> - Array operations instead of loops</li>
+                <li><strong>Choose right dtype</strong> - float32 vs float64 memory difference</li>
+                <li><strong>Copy vs View</strong> - Slicing returns view (shared memory)</li>
+                <li><strong>Use broadcasting</strong> - Operations on different shapes</li>
+                <li><strong>Use np.where()</strong> - For conditional operations</li>
+                <li><strong>In-place operations</strong> - Operators like += save memory</li>
+            </ul>
+            
+            <pre><code># ❌ Bad - using loop
+result = []
+for x in arr:
+    result.append(x ** 2)
+
+# ✅ Good - vectorization
+result = arr ** 2
+
+# ❌ Bad - unnecessary copy
+new_arr = arr.copy()
+new_arr = new_arr * 2
+
+# ✅ Good - in-place operation
+arr *= 2</code></pre>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li>NumPy is the foundation of scientific computing</li>
+                <li><code>np.array()</code> to create arrays</li>
+                <li><code>zeros, ones, arange, linspace</code> helper functions</li>
+                <li><code>shape, size, dtype</code> array attributes</li>
+                <li>Indexing, slicing, boolean/fancy indexing</li>
+                <li><code>reshape, flatten, transpose</code> shape transformations</li>
+                <li>Vectorized mathematical operations</li>
+                <li><code>sum, mean, std, min, max</code> aggregate functions</li>
+                <li>50-100x faster than Python lists</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

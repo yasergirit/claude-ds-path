@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Scientist Learning Path</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="logo">🚀 DS Learning Path</div>
+        <a href="Module 1/interactive-playground.html" class="playground-btn" title="Interactive Python Playground">
+            ⚡ Playground
+        </a>
+        <div class="global-progress">
+            <span id="globalLabel">0 / 0 completed</span>
+            <div class="global-bar">
+                <div class="global-fill" id="globalFill" style="width:0%"></div>
+            </div>
+            <button class="reset-btn" onclick="resetAll()">🗑 Reset</button>
+        </div>
+    </div>
+
+    <div class="dots-row" id="dotsRow"></div>
+
+    <div class="card" id="mainCard"></div>
+
+    <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous Module</button>
+        <div class="nav-center" id="navCenter"></div>
+        <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next Module →</button>
+    </div>
+
+    <canvas class="confetti-wrap" id="confettiCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Environment (venv) Oluşturma | Creating Virtual Environment</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .scenario-card { background: white; border: 1px solid rgba(13, 148, 136, 0.2); border-radius: 12px; padding: 20px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+        .scenario-card h4 { color: #0d9488; margin-bottom: 10px; font-size: 1.1rem; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="ide-choice.html" class="back-link">← Previous</a>
+                    <a href="pip-dependency.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🔒 Creating Virtual Environment (venv)</h1>
+            <p class="subtitle">Isolated working environments for your Python projects</p>
+            
+            <h2>📌 What is a Virtual Environment?</h2>
+            <p>A Virtual Environment allows you to create an independent package environment for each Python project. This way:</p>
+            <ul>
+                <li>You can use different Python versions in different projects</li>
+                <li>Packages installed in one project don't affect other projects</li>
+                <li>You can easily manage project dependencies</li>
+                <li>You don't pollute the global Python environment on your system</li>
+            </ul>
+            
+            <h2>❓ Why Do We Need a Virtual Environment?</h2>
+            
+            <h3>1. Package Version Conflicts</h3>
+            <p>If you install everything globally on Python, version conflicts between packages arise:</p>
+            <div class="scenario-card">
+                <h4>❌ Without Virtual Environment:</h4>
+                <pre><code># For Project A
+pip install django==3.2
+
+# For Project B
+pip install django==4.0
+
+# Problem: The latest installed version affects both projects!</code></pre>
+            </div>
+            
+            <h3>2. Protecting Your System's Global Python</h3>
+            <p>During OS updates, Python packages can break. By using virtual environments, you keep your system Python clean and safe.</p>
+            
+            <h3>3. Start Fresh with New Projects</h3>
+            <p>Old project packages can harm new projects. With virtual environments, each project starts with its own "clean" environment.</p>
+            
+            <h3>4. Collaboration and Deployment</h3>
+            <p>With the <code>requirements.txt</code> file, your teammates or servers can create the exact same environment.</p>
+            
+            <h2>⚙️ Creating a Virtual Environment with Venv</h2>
+            
+            <h3>1. Create New Virtual Environment</h3>
+            <pre><code># Windows
+python -m venv venv
+
+# macOS / Linux
+python3 -m venv venv</code></pre>
+            
+            <h3>2. Activating the Virtual Environment</h3>
+            
+            <p><strong>Windows (CMD):</strong></p>
+            <pre><code>venv\Scripts\activate.bat</code></pre>
+            
+            <p><strong>Windows (PowerShell):</strong></p>
+            <pre><code>venv\Scripts\Activate.ps1</code></pre>
+            
+            <p><strong>macOS / Linux:</strong></p>
+            <pre><code>source venv/bin/activate</code></pre>
+            
+            <div class="tip">
+                <strong>💡 Tip:</strong> When activated, you'll see <code>(venv)</code> at the beginning of your terminal.
+            </div>
+            
+            <h3>3. Deactivating the Virtual Environment</h3>
+            <pre><code>deactivate</code></pre>
+            
+            <h2>⚠️ Common Issues and Solutions</h2>
+            
+            <h3>1. PowerShell Execution Policy Error</h3>
+            <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></pre>
+            
+            <h3>2. pip Command Not Found</h3>
+            <pre><code>python -m pip install --upgrade pip</code></pre>
+            
+            <h2>✨ Best Practices</h2>
+            <ul>
+                <li><strong>Create a Separate venv for Each Project</strong></li>
+                <li><strong>Add the venv Folder to .gitignore</strong></li>
+                <li><strong>Share Dependencies with requirements.txt</strong></li>
+                <li><strong>Use "venv" as the Standard Name</strong></li>
+                <li><strong>Always Use venv Instead of Global pip</strong></li>
+            </ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 40px 0;">
+            <div>
+                <div style="text-align: center; font-weight: 600; color: #0d9488; margin-bottom: 15px;">📚 Training Navigation</div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="ide-choice.html" class="back-link">← Previous: IDE Choice</a>
+                    <a href="pip-dependency.html" class="back-link">Next: pip Dependency →</a>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = localStorage.getItem('training-lang') || 'tr';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('training-lang', lang);
+            updateContent();
+        }
+        
+        function updateContent() {document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            const langBtn = Array.from(document.querySelectorAll('.lang-btn')).find(btn => 
+                btn.textContent.includes(currentLang.toUpperCase())
+            );
+            if (langBtn) langBtn.classList.add('active');
+        }
+        
+        updateContent();
+    </script>
+</body>
+</html>

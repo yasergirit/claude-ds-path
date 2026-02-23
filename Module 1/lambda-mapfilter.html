@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambda & map/filter/reduce</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="functions.html" class="back-link">← Previous</a>
+                    <a href="comprehensions.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>✨ Lambda & Functional Programming</h1>
+            <p class="subtitle">Data transformations with map(), filter(), reduce()</p>
+            
+            <h2>📌 Lambda Functions</h2>
+            <p>Lambda are single-line anonymous functions. Ideal for short, simple operations.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Syntax</h3>
+                <pre><code>lambda parameters: expression</code></pre>
+            </div>
+            
+            <h3>Simple Lambda Examples</h3>
+            <pre><code># Normal function
+def square(x):
+    return x ** 2
+
+# Same with lambda
+square = lambda x: x ** 2
+
+print(square(5))  # Output: 25
+
+# Multiple parameters
+add = lambda a, b: a + b
+print(add(3, 7))  # Output: 10
+
+# Conditional expression
+absolute = lambda x: x if x >= 0 else -x
+print(absolute(-5))  # Output: 5</code></pre>
+            
+            <div class="tip">
+                <strong>💡 When to Use?</strong>
+                <ul>
+                    <li>Single-line simple operations</li>
+                    <li>In functions like map(), filter(), sorted()</li>
+                    <li>Temporary, one-time use functions</li>
+                </ul>
+                <strong>❌ Don't Use:</strong> Complex logic, multi-line operations
+            </div>
+            
+            <h2>🗺️ map() Function</h2>
+            <p>Applies a function to each element in an iterable.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Syntax</h3>
+                <pre><code>map(function, iterable)</code></pre>
+            </div>
+            
+            <h3>map() Examples</h3>
+            <pre><code># Square of list elements
+numbers = [1, 2, 3, 4, 5]
+squares = list(map(lambda x: x**2, numbers))
+print(squares)  # Output: [1, 4, 9, 16, 25]
+
+# String operations
+names = ["john", "jane", "bob"]
+upper_names = list(map(str.upper, names))
+print(upper_names)  # Output: ['JOHN', 'JANE', 'BOB']
+
+# Multiple iterables
+numbers1 = [1, 2, 3, 4]
+numbers2 = [10, 20, 30, 40]
+sums = list(map(lambda x, y: x + y, numbers1, numbers2))
+print(sums)  # Output: [11, 22, 33, 44]
+
+# Convert to float
+prices_str = ["10.5", "20.3", "15.7"]
+prices_float = list(map(float, prices_str))
+print(prices_float)  # Output: [10.5, 20.3, 15.7]</code></pre>
+            
+            <h2>🔍 filter() Function</h2>
+            <p>Filters elements that satisfy a condition.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Syntax</h3>
+                <pre><code>filter(function, iterable)</code></pre>
+            </div>
+            
+            <h3>filter() Examples</h3>
+            <pre><code># Filter even numbers
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_numbers = list(filter(lambda x: x % 2 == 0, numbers))
+print(even_numbers)  # Output: [2, 4, 6, 8, 10]
+
+# Filter positive numbers
+numbers = [-5, 3, -1, 7, -2, 10]
+positive = list(filter(lambda x: x > 0, numbers))
+print(positive)  # Output: [3, 7, 10]
+
+# Filter long words
+words = ["python", "is", "programming", "language"]
+long_words = list(filter(lambda w: len(w) > 3, words))
+print(long_words)  # Output: ['python', 'programming', 'language']
+
+# Non-empty elements
+data = ["john", "", "jane", None, "bob", ""]
+filled_data = list(filter(None, data))
+print(filled_data)  # Output: ['john', 'jane', 'bob']</code></pre>
+            
+            <h2>➕ reduce() Function</h2>
+            <p>Reduces elements to a single value (cumulative operation).</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Syntax</h3>
+                <pre><code>from functools import reduce
+reduce(function, iterable, initial_value)</code></pre>
+            </div>
+            
+            <h3>reduce() Examples</h3>
+            <pre><code>from functools import reduce
+
+# Calculate sum
+numbers = [1, 2, 3, 4, 5]
+total = reduce(lambda x, y: x + y, numbers)
+print(total)  # Output: 15
+
+# Calculate product
+product = reduce(lambda x, y: x * y, numbers)
+print(product)  # Output: 120
+
+# Find maximum
+maximum = reduce(lambda x, y: x if x > y else y, numbers)
+print(maximum)  # Output: 5
+
+# With initial value
+numbers = [1, 2, 3, 4]
+total = reduce(lambda x, y: x + y, numbers, 10)
+print(total)  # Output: 20 (10 + 1 + 2 + 3 + 4)
+
+# String concatenation
+words = ["Python", "functional", "programming"]
+sentence = reduce(lambda x, y: x + " " + y, words)
+print(sentence)  # Output: Python functional programming</code></pre>
+            
+            <h2>📊 map vs filter vs reduce</h2>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                    <th>Input → Output</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>map()</td>
+                    <td>Transform</td>
+                    <td>n elements → n elements</td>
+                    <td>[1,2,3] → [1,4,9]</td>
+                </tr>
+                <tr>
+                    <td>filter()</td>
+                    <td>Filter</td>
+                    <td>n elements → ≤n elements</td>
+                    <td>[1,2,3,4] → [2,4]</td>
+                </tr>
+                <tr>
+                    <td>reduce()</td>
+                    <td>Accumulate</td>
+                    <td>n elements → 1 value</td>
+                    <td>[1,2,3,4] → 10</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Chaining Operations</h2>
+            <p>Using map, filter and reduce together.</p>
+            
+            <pre><code>from functools import reduce
+
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Find even numbers, square them, sum
+result = reduce(
+    lambda x, y: x + y,
+    map(
+        lambda x: x**2,
+        filter(lambda x: x % 2 == 0, numbers)
+    )
+)
+print(result)  # Output: 220 (2²+4²+6²+8²+10²)
+
+# More readable version
+even_numbers = filter(lambda x: x % 2 == 0, numbers)
+squares = map(lambda x: x**2, even_numbers)
+total = reduce(lambda x, y: x + y, squares)
+print(total)  # Output: 220</code></pre>
+            
+            <h2>🎯 sorted() with Lambda</h2>
+            <pre><code># Sort list
+students = [
+    {"name": "John", "grade": 85},
+    {"name": "Jane", "grade": 92},
+    {"name": "Bob", "grade": 78}
+]
+
+# Sort by grade
+sorted_students = sorted(students, key=lambda x: x["grade"])
+print(sorted_students)
+# [{'name': 'Bob', 'grade': 78}, {'name': 'John', 'grade': 85}, {'name': 'Jane', 'grade': 92}]
+
+# Reverse sort
+sorted_reverse = sorted(students, key=lambda x: x["grade"], reverse=True)
+print(sorted_reverse)
+
+# Sort by string length
+words = ["python", "is", "programming", "language"]
+sorted_words = sorted(words, key=lambda x: len(x))
+print(sorted_words)  # ['is', 'python', 'language', 'programming']
+
+# Sort tuple (by second element)
+data = [(1, 'b'), (3, 'a'), (2, 'c')]
+sorted_tuple = sorted(data, key=lambda x: x[1])
+print(sorted_tuple)  # [(3, 'a'), (1, 'b'), (2, 'c')]</code></pre>
+            
+            <h2>🎲 any() and all() Functions</h2>
+            <pre><code># any() - At least one True?
+numbers = [1, 3, 5, 7, 8, 9]
+has_even = any(x % 2 == 0 for x in numbers)
+print(has_even)  # True (8 is even)
+
+# all() - All True?
+all_positive = all(x > 0 for x in numbers)
+print(all_positive)  # True
+
+numbers2 = [1, -3, 5, 7]
+all_positive2 = all(x > 0 for x in numbers2)
+print(all_positive2)  # False (-3 is negative)
+
+# Validation example
+users = [
+    {"name": "John", "age": 25, "email": "john@example.com"},
+    {"name": "Jane", "age": 30, "email": "jane@example.com"}
+]
+
+# All valid?
+valid = all(
+    u["age"] >= 18 and "@" in u["email"]
+    for u in users
+)
+print(valid)  # True</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> E-commerce product analysis and filtering</p>
+                <pre><code>from functools import reduce
+
+products = [
+    {"id": 1, "name": "Laptop", "price": 5000, "stock": 10, "category": "Electronics"},
+    {"id": 2, "name": "Mouse", "price": 50, "stock": 50, "category": "Accessories"},
+    {"id": 3, "name": "Keyboard", "price": 150, "stock": 30, "category": "Accessories"},
+    {"id": 4, "name": "Monitor", "price": 2000, "stock": 0, "category": "Electronics"},
+    {"id": 5, "name": "Headphones", "price": 200, "stock": 20, "category": "Accessories"},
+]
+
+# 1. Filter in-stock products
+in_stock = list(filter(lambda p: p["stock"] > 0, products))
+print(f"Products in stock: {len(in_stock)}")
+
+# 2. Apply 10% discount
+discounted = list(map(
+    lambda p: {**p, "discounted_price": p["price"] * 0.9},
+    in_stock
+))
+
+# 3. Find accessories
+accessories = list(filter(
+    lambda p: p["category"] == "Accessories",
+    discounted
+))
+
+# 4. Sort by price
+sorted_accessories = sorted(accessories, key=lambda p: p["discounted_price"])
+
+print("\n=== DISCOUNTED ACCESSORIES ===")
+for product in sorted_accessories:
+    print(f"{product['name']}: ${product['price']} → ${product['discounted_price']:.2f}")
+
+# 5. Calculate total stock value
+total_value = reduce(
+    lambda acc, p: acc + (p["price"] * p["stock"]),
+    in_stock,
+    0
+)
+print(f"\nTotal stock value: ${total_value:,.2f}")
+
+# 6. Find most expensive
+most_expensive = reduce(
+    lambda x, y: x if x["price"] > y["price"] else y,
+    in_stock
+)
+print(f"Most expensive: {most_expensive['name']} - ${most_expensive['price']}")
+
+# 7. Average price
+avg_price = reduce(
+    lambda acc, p: acc + p["price"],
+    in_stock,
+    0
+) / len(in_stock)
+print(f"Average price: ${avg_price:.2f}")</code></pre>
+            </div>
+            
+            <h2>⚡ Best Practices</h2>
+            <ul>
+                <li><strong>Keep lambda short:</strong> Single line, simple logic</li>
+                <li><strong>Use normal functions for complex operations</strong></li>
+                <li><strong>List comprehension is usually faster than map/filter</strong></li>
+                <li><strong>Use sum(), max(), min() instead of reduce (when available)</strong></li>
+                <li><strong>Pay attention to readability in chaining</strong></li>
+                <li><strong>Cannot write docstrings in lambda</strong></li>
+            </ul>
+            
+            <pre><code># ❌ Bad - too complex lambda
+result = map(lambda x: x**2 if x > 0 else -x**2 if x < 0 else 0, numbers)
+
+# ✅ Good - normal function
+def complex_operation(x):
+    if x > 0:
+        return x ** 2
+    elif x < 0:
+        return -(x ** 2)
+    return 0
+
+result = map(complex_operation, numbers)
+
+# ✅ List comprehension (usually better)
+result = [x ** 2 for x in numbers if x % 2 == 0]
+# vs
+result = list(map(lambda x: x**2, filter(lambda x: x % 2 == 0, numbers)))</code></pre>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li><strong>Lambda:</strong> Single-line anonymous functions</li>
+                <li><strong>map():</strong> Apply function to each element (transform)</li>
+                <li><strong>filter():</strong> Filter elements by condition</li>
+                <li><strong>reduce():</strong> Reduce elements to single value</li>
+                <li><strong>sorted():</strong> Custom sorting with key parameter</li>
+                <li><strong>any()/all():</strong> Boolean checks</li>
+                <li>List comprehension is usually more Pythonic</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

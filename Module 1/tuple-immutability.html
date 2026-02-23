@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuple ve Immutability | Tuple and Immutability</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        .warning { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05)); border-left: 4px solid #fbbf24; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .warning strong { color: #fbbf24; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="dictionary-set.html" class="back-link">← Previous</a>
+                    <a href="conditionals.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🔒 Tuple and Immutability Concept</h1>
+            <p class="subtitle">Immutable data structures and safe programming</p>
+            
+            <h2>📌 What is a Tuple?</h2>
+            <p>A tuple is an <strong>ordered</strong> and <strong>immutable</strong> data structure in Python. Similar to a list but once created, its content cannot be changed.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Tuple Characteristics</h3>
+                <ul>
+                    <li><strong>Ordered:</strong> Elements maintain their insertion order</li>
+                    <li><strong>Immutable:</strong> Elements cannot be added, removed, or modified</li>
+                    <li><strong>Indexable:</strong> Each element accessible by index</li>
+                    <li><strong>Allows duplicates:</strong> Same value can appear multiple times</li>
+                    <li><strong>Fast and Memory-Efficient:</strong> Uses less memory than list</li>
+                </ul>
+            </div>
+            
+            <h2>🔨 Creating Tuples</h2>
+            <pre><code># With parentheses
+coordinate = (10, 20)
+colors = ("red", "green", "blue")
+
+# Without parentheses (tuple packing)
+point = 5, 15
+print(type(point))  # &lt;class 'tuple'&gt;
+
+# Single element tuple (comma mandatory!)
+single = (42,)  # Tuple
+wrong = (42)  # This is an int!
+
+# Empty tuple
+empty = ()
+empty2 = tuple()
+
+# Convert list to tuple
+lst = [1, 2, 3]
+tpl = tuple(lst)
+print(tpl)  # (1, 2, 3)</code></pre>
+            
+            <div class="warning">
+                <strong>⚠️ Warning:</strong> When creating a single-element tuple, comma at the end is mandatory: <code>(42,)</code>. Otherwise Python treats it as a value in parentheses!
+            </div>
+            
+            <h2>🎯 Tuple Basic Operations</h2>
+            
+            <h3>Indexing and Slicing</h3>
+            <pre><code>fruits = ("apple", "pear", "banana", "cherry", "strawberry")
+
+# Indexing
+print(fruits[0])   # apple
+print(fruits[-1])  # strawberry
+
+# Slicing
+print(fruits[1:4])  # ('pear', 'banana', 'cherry')
+print(fruits[::2])  # ('apple', 'banana', 'strawberry')
+
+# Search in tuple
+print("banana" in fruits)  # True
+print(fruits.index("cherry"))  # 3
+print(fruits.count("apple"))  # 1</code></pre>
+            
+            <h3>Tuple Unpacking</h3>
+            <pre><code># Simple unpacking
+coordinate = (10, 20)
+x, y = coordinate
+print(f"x: {x}, y: {y}")  # x: 10, y: 20
+
+# Multiple return values
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+smallest, largest = min_max([5, 2, 8, 1, 9])
+print(f"Min: {smallest}, Max: {largest}")  # Min: 1, Max: 9
+
+# Nested unpacking
+person = ("John", (25, "New York"))
+name, (age, city) = person
+print(f"{name}, {age} years old, lives in {city}")
+
+# Unpacking with * operator
+numbers = (1, 2, 3, 4, 5)
+first, *middle, last = numbers
+print(first)   # 1
+print(middle)  # [2, 3, 4]
+print(last)    # 5</code></pre>
+            
+            <h2>🔐 What is Immutability?</h2>
+            <p>Immutability means an object's <strong>content cannot be changed</strong> after creation. Some data types in Python are immutable, others are mutable.</p>
+            
+            <div class="highlight-box">
+                <h3>📊 Mutable vs Immutable Data Types</h3>
+                <table>
+                    <tr>
+                        <th>Immutable</th>
+                        <th>Mutable</th>
+                    </tr>
+                    <tr>
+                        <td>int, float, bool</td>
+                        <td>list</td>
+                    </tr>
+                    <tr>
+                        <td>str (string)</td>
+                        <td>dict (dictionary)</td>
+                    </tr>
+                    <tr>
+                        <td>tuple</td>
+                        <td>set</td>
+                    </tr>
+                    <tr>
+                        <td>frozenset</td>
+                        <td>bytearray</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h2>⚡ Immutability Examples</h2>
+            
+            <h3>String Immutability</h3>
+            <pre><code>text = "Python"
+# text[0] = "J"  # ERROR! String is immutable
+
+# Must create new string
+new_text = "J" + text[1:]
+print(new_text)  # Jython
+
+# String methods return new strings
+word = "hello"
+upper = word.upper()  # New string
+print(word)   # hello (unchanged)
+print(upper)  # HELLO</code></pre>
+            
+            <h3>Tuple Immutability</h3>
+            <pre><code>numbers = (1, 2, 3, 4, 5)
+# numbers[0] = 10  # ERROR! Tuple is immutable
+# numbers.append(6)  # ERROR! No append in tuple
+
+# Must create new tuple
+new = numbers + (6, 7)
+print(new)  # (1, 2, 3, 4, 5, 6, 7)
+print(numbers)  # (1, 2, 3, 4, 5) (unchanged)</code></pre>
+            
+            <h3>List Mutability (Comparison)</h3>
+            <pre><code>lst = [1, 2, 3]
+lst[0] = 10  # Modification works
+lst.append(4)  # Addition works
+print(lst)  # [10, 2, 3, 4]</code></pre>
+            
+            <h2>🎯 Mutable Objects in Tuple</h2>
+            <p>Tuples can contain mutable objects like lists. Tuple is immutable but the list inside can be modified!</p>
+            
+            <pre><code>mixed = (1, 2, [3, 4], 5)
+
+# Cannot modify tuple element
+# mixed[0] = 10  # ERROR!
+
+# But can modify the list inside
+mixed[2].append(5)
+print(mixed)  # (1, 2, [3, 4, 5], 5)
+
+# Tuple is still the same tuple, but list content changed</code></pre>
+            
+            <div class="tip">
+                <strong>💡 Explanation:</strong> Tuple stores <strong>references</strong> to elements. List's reference didn't change, only list's content changed. Therefore tuple's immutability wasn't violated.
+            </div>
+            
+            <h2>🚀 Tuple Advantages</h2>
+            
+            <h3>1. Speed and Memory</h3>
+            <pre><code>import sys
+
+lst = [1, 2, 3, 4, 5]
+tpl = (1, 2, 3, 4, 5)
+
+print(f"List size: {sys.getsizeof(lst)} bytes")
+print(f"Tuple size: {sys.getsizeof(tpl)} bytes")
+
+# Tuple uses less space and is faster!</code></pre>
+            
+            <h3>2. Use as Dictionary Key</h3>
+            <pre><code># Tuple can be dict key (because immutable)
+coordinates = {
+    (0, 0): "Origin",
+    (10, 20): "Point A",
+    (30, 40): "Point B"
+}
+
+print(coordinates[(10, 20)])  # Point A
+
+# List cannot be key!
+# wrong = {[0, 0]: "Error"}  # ERROR!</code></pre>
+            
+            <h3>3. Function Return Values</h3>
+            <pre><code>def calculate(a, b):
+    sum_val = a + b
+    diff = a - b
+    prod = a * b
+    return sum_val, diff, prod  # Returns tuple
+
+results = calculate(10, 5)
+print(results)  # (15, 5, 50)
+
+# With unpacking
+s, d, p = calculate(20, 8)
+print(f"Sum: {s}, Diff: {d}, Product: {p}")</code></pre>
+            
+            <h2>📊 List vs Tuple Comparison</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>List</th>
+                    <th>Tuple</th>
+                </tr>
+                <tr>
+                    <td>Mutable</td>
+                    <td>Yes (Mutable)</td>
+                    <td>No (Immutable)</td>
+                </tr>
+                <tr>
+                    <td>Syntax</td>
+                    <td>[1, 2, 3]</td>
+                    <td>(1, 2, 3)</td>
+                </tr>
+                <tr>
+                    <td>Speed</td>
+                    <td>Slower</td>
+                    <td>Faster</td>
+                </tr>
+                <tr>
+                    <td>Memory</td>
+                    <td>More</td>
+                    <td>Less</td>
+                </tr>
+                <tr>
+                    <td>Dict key</td>
+                    <td>Cannot</td>
+                    <td>Can</td>
+                </tr>
+                <tr>
+                    <td>Usage</td>
+                    <td>Variable data</td>
+                    <td>Fixed data, coordinates</td>
+                </tr>
+            </table>
+            
+            <h2>🔍 Named Tuple</h2>
+            <p>Named tuple adds named fields to tuple, improving code readability.</p>
+            
+            <pre><code>from collections import namedtuple
+
+# Define named tuple
+Point = namedtuple('Point', ['x', 'y'])
+
+# Create
+p1 = Point(10, 20)
+p2 = Point(x=30, y=40)
+
+# Access
+print(p1.x, p1.y)  # 10 20
+print(p2[0], p2[1])  # 30 40 (index also works)
+
+# Usage example
+Student = namedtuple('Student', ['name', 'age', 'grade'])
+student = Student('John', 20, 85)
+print(f"{student.name}, {student.age} years old, grade: {student.grade}")</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> RGB color code management</p>
+                <pre><code># Colors should be immutable tuples (shouldn't change)
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+BLUE = (0, 0, 255)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+# Color palette
+palette = {
+    "primary": RED,
+    "secondary": BLUE,
+    "background": WHITE
+}
+
+# Tuple as function parameter
+def apply_color(object_name, color_code):
+    r, g, b = color_code
+    return f"Applied RGB({r}, {g}, {b}) to {object_name}"
+
+print(apply_color("Button", GREEN))
+# Applied RGB(0, 255, 0) to Button
+
+# Coordinate system
+location = (41.0082, 28.9784)  # Istanbul coordinates
+latitude, longitude = location
+print(f"Latitude: {latitude}, Longitude: {longitude}")</code></pre>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 When to Use?</strong>
+                <ul>
+                    <li><strong>Tuple:</strong> Fixed data (coordinates, RGB, settings), multiple return values</li>
+                    <li><strong>List:</strong> Changeable data, dynamic collections</li>
+                    <li><strong>Immutability:</strong> Data consistency, thread-safety, dictionary keys</li>
+                </ul>
+            </div>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li>Tuple is an immutable data structure</li>
+                <li>Similar to list but elements cannot be changed</li>
+                <li>Tuple is faster and uses less memory than list</li>
+                <li>Can be used as dictionary key</li>
+                <li>Tuple unpacking enables multiple value assignment</li>
+                <li>Immutability provides data safety and performance</li>
+                <li>Use tuple for fixed data, list for variable data</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

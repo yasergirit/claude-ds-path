@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koşullu İfadeler | Conditional Statements</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="tuple-immutability.html" class="back-link">← Previous</a>
+                    <a href="loops.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🔀 Conditional Statements (if/elif/else)</h1>
+            <p class="subtitle">Decision-making mechanisms in programs</p>
+            
+            <h2>📌 What are Conditional Statements?</h2>
+            <p>Conditional statements allow programs to execute different code blocks based on certain conditions. Python uses <code>if</code>, <code>elif</code>, and <code>else</code> keywords.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Basic Structure</h3>
+                <pre><code>if condition:
+    # Runs if condition is True
+elif another_condition:
+    # Runs if first is False and this is True
+else:
+    # Runs if no condition is True</code></pre>
+            </div>
+            
+            <h2>🔨 Simple if Statement</h2>
+            <pre><code>age = 18
+
+if age >= 18:
+    print("You can get a driver's license")
+
+# Output: You can get a driver's license</code></pre>
+            
+            <h2>🎯 if-else Structure</h2>
+            <pre><code>temperature = 25
+
+if temperature > 30:
+    print("It's very hot")
+else:
+    print("Temperature is normal")
+
+# Output: Temperature is normal</code></pre>
+            
+            <h2>🔗 if-elif-else Structure</h2>
+            <pre><code>score = 75
+
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+elif score >= 60:
+    grade = "D"
+else:
+    grade = "F"
+
+print(f"Your grade: {grade}")
+# Output: Your grade: C</code></pre>
+            
+            <div class="tip">
+                <strong>💡 Important:</strong> In Python, <code>elif</code> conditions are checked from top to bottom. The first True condition's block runs and others are skipped.
+            </div>
+            
+            <h2>📊 Comparison Operators</h2>
+            <table>
+                <tr>
+                    <th>Operator</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                    <th>Result</th>
+                </tr>
+                <tr>
+                    <td>==</td>
+                    <td>Equal</td>
+                    <td>5 == 5</td>
+                    <td>True</td>
+                </tr>
+                <tr>
+                    <td>!=</td>
+                    <td>Not equal</td>
+                    <td>5 != 3</td>
+                    <td>True</td>
+                </tr>
+                <tr>
+                    <td>&gt;</td>
+                    <td>Greater than</td>
+                    <td>5 &gt; 3</td>
+                    <td>True</td>
+                </tr>
+                <tr>
+                    <td>&lt;</td>
+                    <td>Less than</td>
+                    <td>5 &lt; 3</td>
+                    <td>False</td>
+                </tr>
+                <tr>
+                    <td>&gt;=</td>
+                    <td>Greater or equal</td>
+                    <td>5 &gt;= 5</td>
+                    <td>True</td>
+                </tr>
+                <tr>
+                    <td>&lt;=</td>
+                    <td>Less or equal</td>
+                    <td>5 &lt;= 3</td>
+                    <td>False</td>
+                </tr>
+            </table>
+            
+            <h2>🔗 Logical Operators</h2>
+            <table>
+                <tr>
+                    <th>Operator</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>and</td>
+                    <td>And (both must be True)</td>
+                    <td>True and True → True</td>
+                </tr>
+                <tr>
+                    <td>or</td>
+                    <td>Or (at least one True)</td>
+                    <td>True or False → True</td>
+                </tr>
+                <tr>
+                    <td>not</td>
+                    <td>Not (inverts)</td>
+                    <td>not True → False</td>
+                </tr>
+            </table>
+            
+            <h3>Logical Operator Examples</h3>
+            <pre><code># AND operator
+age = 25
+license = True
+
+if age >= 18 and license:
+    print("You can drive")
+
+# OR operator
+citizenship = "US"
+student = True
+
+if citizenship == "US" or student:
+    print("You get a discount")
+
+# NOT operator
+rain = False
+
+if not rain:
+    print("No umbrella needed")</code></pre>
+            
+            <h2>🎯 Nested if</h2>
+            <pre><code>age = 20
+income = 5000
+
+if age >= 18:
+    print("You are an adult")
+    
+    if income >= 3000:
+        print("You can apply for credit")
+    else:
+        print("Insufficient income")
+else:
+    print("You are under 18")</code></pre>
+            
+            <h2>✅ Truthy and Falsy Values</h2>
+            <p>In Python, some values are automatically evaluated as <code>True</code> or <code>False</code> in conditions.</p>
+            
+            <div class="highlight-box">
+                <h3>Falsy Values (treated as False)</h3>
+                <ul>
+                    <li><code>False</code></li>
+                    <li><code>None</code></li>
+                    <li><code>0</code> (zero)</li>
+                    <li><code>0.0</code> (float zero)</li>
+                    <li><code>''</code> (empty string)</li>
+                    <li><code>[]</code> (empty list)</li>
+                    <li><code>{}</code> (empty dict)</li>
+                    <li><code>()</code> (empty tuple)</li>
+                </ul>
+                
+                <h3>Truthy Values (treated as True)</h3>
+                <p>Everything else!</p>
+            </div>
+            
+            <pre><code># Falsy examples
+lst = []
+if lst:
+    print("List has items")
+else:
+    print("List is empty")  # This runs
+
+# Truthy examples
+name = "John"
+if name:
+    print(f"Hello {name}")  # This runs</code></pre>
+            
+            <h2>🔍 Ternary Operator (Short if)</h2>
+            <p>Short way to do conditional assignment in one line.</p>
+            
+            <pre><code># Traditional method
+age = 20
+if age >= 18:
+    status = "Adult"
+else:
+    status = "Minor"
+
+# Ternary operator
+status = "Adult" if age >= 18 else "Minor"
+
+# More examples
+score = 85
+result = "Pass" if score >= 50 else "Fail"
+
+number = -5
+sign = "Positive" if number > 0 else "Negative" if number < 0 else "Zero"</code></pre>
+            
+            <h2>🎲 in and not in Operators</h2>
+            <pre><code># Check in list
+fruits = ["apple", "pear", "banana"]
+
+if "apple" in fruits:
+    print("Apple found")
+
+if "cherry" not in fruits:
+    print("Cherry not found")
+
+# Check in string
+text = "Python programming"
+
+if "Python" in text:
+    print("Python keyword found")
+
+# Dictionary key check
+user = {"name": "John", "age": 25}
+
+if "age" in user:
+    print(f"Age: {user['age']}")</code></pre>
+            
+            <h2>🚀 match-case (Python 3.10+)</h2>
+            <p>Switch-case like structure (Python 3.10 and later).</p>
+            
+            <pre><code>day = "monday"
+
+match day:
+    case "monday":
+        print("Start of week")
+    case "saturday" | "sunday":
+        print("Weekend")
+    case _:
+        print("Weekday")
+
+# Number check
+score = 85
+
+match score:
+    case s if s >= 90:
+        print("A")
+    case s if s >= 80:
+        print("B")
+    case s if s >= 70:
+        print("C")
+    case _:
+        print("Low grade")</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> E-commerce cart verification system</p>
+                <pre><code>cart_total = 250
+membership = "premium"
+coupon_code = "DISCOUNT20"
+
+# Calculate discount
+if cart_total >= 500:
+    discount = 0.30  # 30% discount
+    print("30% discount on orders over $500")
+elif cart_total >= 200:
+    discount = 0.20  # 20% discount
+    print("20% discount on orders over $200")
+else:
+    discount = 0
+    print("No discount")
+
+# Membership check
+if membership == "premium":
+    discount += 0.10  # Extra 10% discount
+    print("Extra 10% discount for premium members")
+
+# Coupon check
+if coupon_code == "DISCOUNT20" and cart_total >= 100:
+    discount += 0.05  # Extra 5% discount
+    print("Coupon code applied: 5% discount")
+
+# Shipping check
+if cart_total >= 150:
+    shipping = 0
+    print("Free shipping")
+else:
+    shipping = 15
+    print(f"Shipping fee: ${shipping}")
+
+# Final calculation
+total_discount = cart_total * discount
+payable = cart_total - total_discount + shipping
+
+print(f"\nCart: ${cart_total}")
+print(f"Discount: -${total_discount}")
+print(f"Shipping: +${shipping}")
+print(f"Total: ${payable}")</code></pre>
+            </div>
+            
+            <h2>⚡ Best Practices</h2>
+            <ul>
+                <li>Group complex conditions with parentheses: <code>(a and b) or (c and d)</code></li>
+                <li>Don't overuse nested ifs (max 3 levels)</li>
+                <li>Write conditions in positive form: <code>if active</code> instead of <code>if not inactive</code></li>
+                <li>Use early returns (guard clauses)</li>
+                <li>For number range checks: <code>if 0 &lt;= x &lt;= 100</code></li>
+                <li>For empty checks: <code>if lst</code> instead of <code>if len(lst) &gt; 0</code></li>
+            </ul>
+            
+            <div class="tip">
+                <strong>💡 Tip:</strong> Instead of many elifs, use dictionary mapping:
+                <pre><code>grades = {
+    "A": lambda: score >= 90,
+    "B": lambda: score >= 80,
+    "C": lambda: score >= 70,
+    "D": lambda: score >= 60
+}
+
+grade = next((g for g, f in grades.items() if f()), "F")</code></pre>
+            </div>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li>Use if-elif-else for decision making in programs</li>
+                <li>Comparison operators: ==, !=, &gt;, &lt;, &gt;=, &lt;=</li>
+                <li>Logical operators: and, or, not</li>
+                <li>Truthy/Falsy values automatically convert to boolean</li>
+                <li>Ternary operator enables single-line conditions</li>
+                <li>in/not in for membership checks</li>
+                <li>match-case (Python 3.10+) is switch-case alternative</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

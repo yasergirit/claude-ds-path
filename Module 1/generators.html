@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generators</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="comprehensions.html" class="back-link">← Previous</a>
+                    <a href="numpy-arrays.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>⚙️ Generators</h1>
+            <p class="subtitle">Memory-efficient iteration and lazy evaluation</p>
+            
+            <h2>📌 What is a Generator?</h2>
+            <p>Generators are special functions that produce values one at a time, without creating the entire list in memory. They use the <code>yield</code> keyword.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Key Differences</h3>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Normal Function</th>
+                        <th>Generator Function</th>
+                    </tr>
+                    <tr>
+                        <td>Keyword</td>
+                        <td>return</td>
+                        <td>yield</td>
+                    </tr>
+                    <tr>
+                        <td>Memory Usage</td>
+                        <td>Holds all data</td>
+                        <td>Holds only current value</td>
+                    </tr>
+                    <tr>
+                        <td>Execution</td>
+                        <td>Runs once</td>
+                        <td>Resumes when needed</td>
+                    </tr>
+                    <tr>
+                        <td>State</td>
+                        <td>No state</td>
+                        <td>Maintains state</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h2>🔨 Simple Generator Examples</h2>
+            
+            <h3>Normal Function vs Generator</h3>
+            <pre><code># Normal function - returns entire list
+def numbers_list(n):
+    result = []
+    for i in range(n):
+        result.append(i)
+    return result
+
+# Generator - produces values one by one
+def numbers_generator(n):
+    for i in range(n):
+        yield i
+
+# Usage
+lst = numbers_list(5)
+print(lst)  # [0, 1, 2, 3, 4]
+
+gen = numbers_generator(5)
+print(gen)  # <generator object> - no values yet!
+
+# Get values from generator
+print(next(gen))  # 0
+print(next(gen))  # 1
+print(next(gen))  # 2
+
+# or
+for num in numbers_generator(5):
+    print(num)  # 0, 1, 2, 3, 4</code></pre>
+            
+            <h2>🎯 yield Keyword</h2>
+            <p><code>yield</code> pauses the function and returns a value. Next call resumes from where it left off.</p>
+            
+            <pre><code>def simple_generator():
+    print("Start")
+    yield 1
+    print("After first yield")
+    yield 2
+    print("After second yield")
+    yield 3
+    print("End")
+
+gen = simple_generator()
+
+print(next(gen))
+# Output: Start
+#         1
+
+print(next(gen))
+# Output: After first yield
+#         2
+
+print(next(gen))
+# Output: After second yield
+#         3
+
+print(next(gen))
+# Output: End
+#         StopIteration exception</code></pre>
+            
+            <h2>💾 Memory Comparison</h2>
+            <pre><code>import sys
+
+# List - holds all data in memory
+lst = [i**2 for i in range(1000000)]
+print(f"List size: {sys.getsizeof(lst):,} bytes")
+# Output: ~8 MB
+
+# Generator - holds only one value
+generator = (i**2 for i in range(1000000))
+print(f"Generator size: {sys.getsizeof(generator):,} bytes")
+# Output: ~128 bytes
+
+# Generator uses ~60,000x less memory!</code></pre>
+            
+            <div class="tip">
+                <strong>💡 When to Use?</strong>
+                <ul>
+                    <li><strong>Large datasets:</strong> Memory savings</li>
+                    <li><strong>Infinite sequences:</strong> Fibonacci, prime numbers</li>
+                    <li><strong>File reading:</strong> Line-by-line processing</li>
+                    <li><strong>Pipeline operations:</strong> Chained data transformations</li>
+                </ul>
+            </div>
+            
+            <h2>🔄 Generator Expression</h2>
+            <p>Similar to list comprehension, but uses <code>()</code> parentheses.</p>
+            
+            <pre><code># List comprehension - creates entire list
+list_comp = [x**2 for x in range(10)]
+print(type(list_comp))  # <class 'list'>
+
+# Generator expression - produces values one by one
+gen_exp = (x**2 for x in range(10))
+print(type(gen_exp))  # <class 'generator'>
+
+# Usage
+for square in gen_exp:
+    print(square)
+
+# With functions like sum, max, min
+total = sum(x**2 for x in range(1000000))
+print(total)</code></pre>
+            
+            <h2>🔢 Infinite Generator Examples</h2>
+            
+            <h3>1. Infinite Number Sequence</h3>
+            <pre><code>def infinite_numbers(start=0):
+    number = start
+    while True:
+        yield number
+        number += 1
+
+gen = infinite_numbers(10)
+print(next(gen))  # 10
+print(next(gen))  # 11
+print(next(gen))  # 12
+# Continues forever...</code></pre>
+            
+            <h3>2. Fibonacci Generator</h3>
+            <pre><code>def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+fib = fibonacci()
+# First 10 Fibonacci numbers
+for _, num in zip(range(10), fib):
+    print(num, end=" ")
+# Output: 0 1 1 2 3 5 8 13 21 34</code></pre>
+            
+            <h3>3. Prime Number Generator</h3>
+            <pre><code>def prime_numbers():
+    yield 2
+    primes = [2]
+    candidate = 3
+    while True:
+        is_prime = True
+        for p in primes:
+            if p * p > candidate:
+                break
+            if candidate % p == 0:
+                is_prime = False
+                break
+        if is_prime:
+            yield candidate
+            primes.append(candidate)
+        candidate += 2
+
+gen = prime_numbers()
+first_10_primes = [next(gen) for _ in range(10)]
+print(first_10_primes)  # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</code></pre>
+            
+            <h2>📁 File Processing with Generators</h2>
+            <pre><code>def read_lines(filename):
+    """Read large files line by line."""
+    with open(filename, 'r', encoding='utf-8') as file:
+        for line in file:
+            yield line.strip()
+
+# Usage - entire file not in memory
+for line in read_lines('large_file.txt'):
+    if 'keyword' in line:
+        print(line)
+
+# Filtered reading
+def filtered_lines(filename, filter_text):
+    for line in read_lines(filename):
+        if filter_text in line:
+            yield line</code></pre>
+            
+            <h2>🔗 Generator Pipeline</h2>
+            <p>Chain generators to create a data processing pipeline.</p>
+            
+            <pre><code>def generate_numbers(n):
+    """Generate numbers."""
+    for i in range(n):
+        yield i
+
+def get_squares(numbers):
+    """Calculate squares."""
+    for num in numbers:
+        yield num ** 2
+
+def filter_evens(numbers):
+    """Get only even numbers."""
+    for num in numbers:
+        if num % 2 == 0:
+            yield num
+
+# Create pipeline
+pipeline = filter_evens(get_squares(generate_numbers(10)))
+
+result = list(pipeline)
+print(result)  # [0, 4, 16, 36, 64]
+
+# More compact version
+result = list(
+    num for num in 
+    (x**2 for x in range(10))
+    if num % 2 == 0
+)
+print(result)  # [0, 4, 16, 36, 64]</code></pre>
+            
+            <h2>🎲 send() and close() Methods</h2>
+            
+            <h3>send() - Send Value to Generator</h3>
+            <pre><code>def cumulative_average():
+    total = 0
+    count = 0
+    while True:
+        value = yield total / count if count > 0 else 0
+        total += value
+        count += 1
+
+avg = cumulative_average()
+next(avg)  # Start generator
+
+print(avg.send(10))  # 10.0
+print(avg.send(20))  # 15.0
+print(avg.send(30))  # 20.0</code></pre>
+            
+            <h3>close() - Close Generator</h3>
+            <pre><code>def counter():
+    try:
+        num = 0
+        while True:
+            yield num
+            num += 1
+    finally:
+        print("Generator closed")
+
+gen = counter()
+print(next(gen))  # 0
+print(next(gen))  # 1
+gen.close()       # Generator closed
+# print(next(gen))  # StopIteration</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> Large log file analysis</p>
+                <pre><code>def read_log(filename):
+    """Read log file line by line."""
+    with open(filename, 'r') as f:
+        for line in f:
+            yield line.strip()
+
+def filter_errors(lines):
+    """Filter only error lines."""
+    for line in lines:
+        if 'ERROR' in line or 'CRITICAL' in line:
+            yield line
+
+def parse_timestamp(lines):
+    """Separate timestamp and message."""
+    import re
+    for line in lines:
+        match = re.match(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) - (.+)', line)
+        if match:
+            yield {
+                'time': match.group(1),
+                'message': match.group(2)
+            }
+
+def group_by_hour(records):
+    """Group errors by hour."""
+    hour_count = {}
+    for record in records:
+        hour = record['time'][:13]  # Hour level
+        hour_count[hour] = hour_count.get(hour, 0) + 1
+    return hour_count
+
+# Create pipeline - memory efficient
+error_records = parse_timestamp(
+    filter_errors(
+        read_log('app.log')
+    )
+)
+
+# First 10 error records
+for i, record in enumerate(error_records):
+    if i >= 10:
+        break
+    print(f"{record['time']}: {record['message']}")
+
+# Or full analysis
+all_errors = list(error_records)
+hourly_dist = group_by_hour(all_errors)
+print(f"\nHourly error distribution: {hourly_dist}")</code></pre>
+            </div>
+            
+            <h2>🎯 Generator Decorators</h2>
+            <pre><code>def coroutine(func):
+    """Auto-start generator."""
+    def start(*args, **kwargs):
+        gen = func(*args, **kwargs)
+        next(gen)
+        return gen
+    return start
+
+@coroutine
+def data_processor():
+    total = 0
+    while True:
+        value = yield
+        total += value
+        print(f"Total: {total}")
+
+processor = data_processor()
+processor.send(10)  # Total: 10
+processor.send(20)  # Total: 30
+processor.send(5)   # Total: 35</code></pre>
+            
+            <h2>⚡ Best Practices</h2>
+            
+            <ul>
+                <li><strong>Use generators for big data</strong> - Memory savings</li>
+                <li><strong>Ideal for one-time operations</strong> - Cannot reuse</li>
+                <li><strong>Prefer generator expressions</strong> - Short and readable</li>
+                <li><strong>Chain for pipelines</strong> - Clean code</li>
+                <li><strong>Create infinite sequences</strong> - Fibonacci, primes</li>
+                <li><strong>Use for file processing</strong> - Line-by-line reading</li>
+            </ul>
+            
+            <pre><code># ❌ Bad - all data in memory
+def process_big_data():
+    data = [process(x) for x in range(10000000)]  # ~400 MB
+    return data
+
+# ✅ Good - only necessary data
+def process_big_data():
+    for x in range(10000000):
+        yield process(x)  # ~200 bytes
+
+# ❌ Bad - unnecessary list creation
+total = sum([x**2 for x in range(1000000)])
+
+# ✅ Good - generator expression
+total = sum(x**2 for x in range(1000000))</code></pre>
+            
+            <h2>🔄 itertools with Generators</h2>
+            <p>Python's itertools module is generator-based.</p>
+            
+            <pre><code>import itertools
+
+# count - infinite counter
+counter = itertools.count(10, 2)  # Start at 10, increment by 2
+print(list(itertools.islice(counter, 5)))  # [10, 12, 14, 16, 18]
+
+# cycle - infinite loop
+colors = itertools.cycle(['red', 'green', 'blue'])
+print([next(colors) for _ in range(7)])
+# ['red', 'green', 'blue', 'red', 'green', 'blue', 'red']
+
+# chain - combine generators
+gen1 = (x for x in range(3))
+gen2 = (x for x in range(10, 13))
+combined = itertools.chain(gen1, gen2)
+print(list(combined))  # [0, 1, 2, 10, 11, 12]
+
+# islice - slice from generator
+numbers = (x**2 for x in range(100))
+first_5 = list(itertools.islice(numbers, 5))
+print(first_5)  # [0, 1, 4, 9, 16]</code></pre>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li>Generator produces values with <code>yield</code></li>
+                <li>Memory efficient - holds only current value</li>
+                <li>Lazy evaluation - computes when needed</li>
+                <li>Generator expression: <code>(x for x in iterable)</code></li>
+                <li>Single-use - cannot restart</li>
+                <li>Ideal for large data, file reading, infinite sequences</li>
+                <li>Can be chained for pipeline operations</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

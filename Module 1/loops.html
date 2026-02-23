@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Döngüler | Loops</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 50%, #ecfeff 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(13, 148, 136, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #0d9488; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #06b6d4; }
+        h1 { color: #0d9488; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #0d9488; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(6, 182, 212, 0.05)); border-left: 4px solid #0d9488; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #0d9488; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #0d9488; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="conditionals.html" class="back-link">← Previous</a>
+                    <span style="color: #94a3b8;">Last Training</span>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🔁 Loops (for/while)</h1>
+            <p class="subtitle">Automating repetitive operations</p>
+            
+            <h2>📌 What are Loops?</h2>
+            <p>Loops allow a block of code to run repeatedly. Python has two main loop types: <code>for</code> and <code>while</code>.</p>
+            
+            <h2>🔄 for Loop</h2>
+            <p>Used to iterate over iterable objects like lists, tuples, strings.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Basic Structure</h3>
+                <pre><code>for element in collection:
+    # Runs for each element</code></pre>
+            </div>
+            
+            <h3>for Loop over List</h3>
+            <pre><code>fruits = ["apple", "pear", "banana", "cherry"]
+
+for fruit in fruits:
+    print(fruit)
+
+# Output:
+# apple
+# pear
+# banana
+# cherry</code></pre>
+            
+            <h3>for with range() Function</h3>
+            <pre><code># 0 to 5 (5 not included)
+for i in range(5):
+    print(i)
+# Output: 0, 1, 2, 3, 4
+
+# Specify start and end
+for i in range(2, 8):
+    print(i)
+# Output: 2, 3, 4, 5, 6, 7
+
+# Specify step
+for i in range(0, 10, 2):
+    print(i)
+# Output: 0, 2, 4, 6, 8
+
+# Count backwards
+for i in range(10, 0, -1):
+    print(i)
+# Output: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1</code></pre>
+            
+            <h3>for over String</h3>
+            <pre><code>word = "Python"
+
+for letter in word:
+    print(letter)
+# Output: P, y, t, h, o, n</code></pre>
+            
+            <h3>Index and Value with enumerate()</h3>
+            <pre><code>fruits = ["apple", "pear", "banana"]
+
+for index, fruit in enumerate(fruits):
+    print(f"{index}: {fruit}")
+
+# Output:
+# 0: apple
+# 1: pear
+# 2: banana
+
+# Specify starting index
+for index, fruit in enumerate(fruits, start=1):
+    print(f"{index}. {fruit}")
+# Output:
+# 1. apple
+# 2. pear
+# 3. banana</code></pre>
+            
+            <h3>for over Dictionary</h3>
+            <pre><code>student = {"name": "John", "age": 20, "major": "Computer Science"}
+
+# Keys only
+for key in student:
+    print(key)
+
+# Key and value
+for key, value in student.items():
+    print(f"{key}: {value}")
+
+# Values only
+for value in student.values():
+    print(value)</code></pre>
+            
+            <h2>🔁 while Loop</h2>
+            <p>Runs as long as a condition is satisfied.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Basic Structure</h3>
+                <pre><code>while condition:
+    # Runs while condition is True</code></pre>
+            </div>
+            
+            <h3>Simple while Example</h3>
+            <pre><code>counter = 0
+
+while counter < 5:
+    print(counter)
+    counter += 1
+
+# Output: 0, 1, 2, 3, 4</code></pre>
+            
+            <h3>Infinite Loop (Use Carefully!)</h3>
+            <pre><code>while True:
+    answer = input("Enter 'q' to quit: ")
+    if answer == 'q':
+        break
+    print("Continuing...")</code></pre>
+            
+            <div class="tip">
+                <strong>⚠️ Warning:</strong> In while loops, ensure the condition becomes False at some point, or you'll have an infinite loop!
+            </div>
+            
+            <h2>🛑 break Statement</h2>
+            <p>Terminates the loop completely.</p>
+            
+            <pre><code># break with for
+for number in range(10):
+    if number == 5:
+        break
+    print(number)
+# Output: 0, 1, 2, 3, 4
+
+# break with while
+counter = 0
+while True:
+    if counter >= 5:
+        break
+    print(counter)
+    counter += 1
+# Output: 0, 1, 2, 3, 4</code></pre>
+            
+            <h2>⏭️ continue Statement</h2>
+            <p>Skips that iteration and continues with the next.</p>
+            
+            <pre><code># Skip odd numbers
+for number in range(10):
+    if number % 2 == 1:  # Odd number
+        continue
+    print(number)
+# Output: 0, 2, 4, 6, 8
+
+# Skip negative numbers
+numbers = [-2, 5, -1, 7, 0, 3, -4]
+for number in numbers:
+    if number < 0:
+        continue
+    print(number)
+# Output: 5, 7, 0, 3</code></pre>
+            
+            <h2>🎯 else Clause (with Loop)</h2>
+            <p>Runs if the loop completes normally (not exited with break).</p>
+            
+            <pre><code># Without break
+for i in range(5):
+    print(i)
+else:
+    print("Loop completed")
+# Output: 0, 1, 2, 3, 4, Loop completed
+
+# With break, else doesn't run
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+else:
+    print("This won't run")
+# Output: 0, 1, 2, 3, 4</code></pre>
+            
+            <h2>🔗 Nested Loops</h2>
+            <pre><code># Multiplication table
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(f"{i} x {j} = {i*j}")
+    print("---")
+
+# Create matrix
+matrix = []
+for i in range(3):
+    row = []
+    for j in range(3):
+        row.append(i * 3 + j)
+    matrix.append(row)
+
+print(matrix)
+# Output: [[0, 1, 2], [3, 4, 5], [6, 7, 8]]</code></pre>
+            
+            <h2>🔍 pass Statement</h2>
+            <p>Does nothing, used as placeholder.</p>
+            
+            <pre><code>for i in range(10):
+    if i % 2 == 0:
+        pass  # Empty for now, will fill later
+    else:
+        print(f"{i} is odd")</code></pre>
+            
+            <h2>📊 for vs while Comparison</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>for</th>
+                    <th>while</th>
+                </tr>
+                <tr>
+                    <td>Purpose</td>
+                    <td>Iterate over collection</td>
+                    <td>Run while condition is true</td>
+                </tr>
+                <tr>
+                    <td>Iteration Count</td>
+                    <td>Usually known</td>
+                    <td>May not be known beforehand</td>
+                </tr>
+                <tr>
+                    <td>Infinite Loop Risk</td>
+                    <td>Low</td>
+                    <td>High</td>
+                </tr>
+                <tr>
+                    <td>Performance</td>
+                    <td>Faster</td>
+                    <td>Slightly slower</td>
+                </tr>
+                <tr>
+                    <td>Readability</td>
+                    <td>Clearer</td>
+                    <td>More flexible</td>
+                </tr>
+            </table>
+            
+            <h2>🎯 List Comprehension (Loop Alternative)</h2>
+            <p>Create lists in a single line.</p>
+            
+            <pre><code># Traditional for loop
+squares = []
+for x in range(10):
+    squares.append(x ** 2)
+
+# List comprehension
+squares = [x ** 2 for x in range(10)]
+print(squares)
+# Output: [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+
+# Conditional list comprehension
+even_numbers = [x for x in range(20) if x % 2 == 0]
+print(even_numbers)
+# Output: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+
+# Nested loops
+matrix = [[i*j for j in range(3)] for i in range(3)]
+print(matrix)
+# Output: [[0, 0, 0], [0, 1, 2], [0, 2, 4]]</code></pre>
+            
+            <h2>🚀 zip() Function</h2>
+            <p>Iterates over two or more lists in parallel.</p>
+            
+            <pre><code>names = ["John", "Jane", "Bob"]
+ages = [25, 30, 22]
+cities = ["New York", "London", "Paris"]
+
+for name, age, city in zip(names, ages, cities):
+    print(f"{name}, {age} years old, lives in {city}")
+
+# Output:
+# John, 25 years old, lives in New York
+# Jane, 30 years old, lives in London
+# Bob, 22 years old, lives in Paris</code></pre>
+            
+            <h2>⚡ Loop Performance Tips</h2>
+            <ul>
+                <li><strong>Use list comprehension:</strong> ~30% faster than normal loop</li>
+                <li><strong>Use xrange (Python 2) or generator instead of range:</strong> Save memory</li>
+                <li><strong>Calculate outside the loop:</strong> Avoid unnecessary repetitions</li>
+                <li><strong>Use enumerate():</strong> Instead of manual index tracking</li>
+                <li><strong>Minimize nested loops:</strong> Avoid O(n²) complexity</li>
+            </ul>
+            
+            <pre><code># ❌ Slow
+result = []
+for i in range(1000000):
+    result.append(len("Python"))  # Calculates each time
+
+# ✅ Fast
+length = len("Python")  # Calculate once
+result = []
+for i in range(1000000):
+    result.append(length)
+
+# ✅ Fastest
+length = len("Python")
+result = [length for _ in range(1000000)]</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> Student grade average and success calculation</p>
+                <pre><code>students = [
+    {"name": "John", "grades": [85, 90, 78, 92, 88]},
+    {"name": "Jane", "grades": [95, 92, 98, 94, 96]},
+    {"name": "Bob", "grades": [60, 55, 70, 65, 62]},
+    {"name": "Alice", "grades": [75, 80, 77, 82, 79]},
+]
+
+print("=== CLASS GRADE REPORT ===\n")
+
+class_total = 0
+passed_count = 0
+
+for student in students:
+    name = student["name"]
+    grades = student["grades"]
+    
+    # Calculate grade average
+    total = 0
+    for grade in grades:
+        total += grade
+    average = total / len(grades)
+    
+    # Success status
+    if average >= 85:
+        status = "Excellent"
+        passed_count += 1
+    elif average >= 70:
+        status = "Good"
+        passed_count += 1
+    elif average >= 60:
+        status = "Average"
+    else:
+        status = "Failed"
+    
+    # Highest and lowest grade
+    highest = grades[0]
+    lowest = grades[0]
+    
+    for grade in grades:
+        if grade > highest:
+            highest = grade
+        if grade < lowest:
+            lowest = grade
+    
+    # Print report
+    print(f"Student: {name}")
+    print(f"Grades: {grades}")
+    print(f"Average: {average:.2f}")
+    print(f"Highest: {highest}, Lowest: {lowest}")
+    print(f"Status: {status}")
+    print("-" * 40)
+    
+    class_total += average
+
+# Class average
+class_average = class_total / len(students)
+success_rate = (passed_count / len(students)) * 100
+
+print(f"\nClass Average: {class_average:.2f}")
+print(f"Success Rate: {success_rate:.1f}%")
+
+# Sample output:
+# === CLASS GRADE REPORT ===
+# 
+# Student: John
+# Grades: [85, 90, 78, 92, 88]
+# Average: 86.60
+# Highest: 92, Lowest: 78
+# Status: Excellent
+# ----------------------------------------
+# ...
+# Class Average: 79.70
+# Success Rate: 75.0%</code></pre>
+            </div>
+            
+            <h2>🔧 Practical Loop Examples</h2>
+            
+            <h3>1. Fibonacci Series</h3>
+            <pre><code>n = 10
+a, b = 0, 1
+
+for _ in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+# Output: 0 1 1 2 3 5 8 13 21 34</code></pre>
+            
+            <h3>2. Prime Number Check</h3>
+            <pre><code>number = 17
+is_prime = True
+
+for i in range(2, int(number**0.5) + 1):
+    if number % i == 0:
+        is_prime = False
+        break
+
+if is_prime:
+    print(f"{number} is prime")
+else:
+    print(f"{number} is not prime")</code></pre>
+            
+            <h3>3. String Reversal</h3>
+            <pre><code>text = "Python"
+reversed_text = ""
+
+for letter in text:
+    reversed_text = letter + reversed_text
+
+print(reversed_text)  # Output: nohtyP
+
+# Or shorter:
+reversed_text = text[::-1]</code></pre>
+            
+            <h3>4. Factorial Calculation</h3>
+            <pre><code>number = 5
+factorial = 1
+
+for i in range(1, number + 1):
+    factorial *= i
+
+print(f"{number}! = {factorial}")  # Output: 5! = 120</code></pre>
+            
+            <h2>⚡ Best Practices</h2>
+            <ul>
+                <li>Prefer <code>for</code> if possible, use <code>while</code> only when needed</li>
+                <li>Use descriptive names for loop variables: <code>student</code> instead of <code>i</code></li>
+                <li>Avoid infinite loops, always have an exit condition</li>
+                <li>Minimize nested loops (for performance)</li>
+                <li>Use list comprehension to make code more Pythonic</li>
+                <li>Use built-in functions like <code>enumerate()</code>, <code>zip()</code>, <code>items()</code></li>
+                <li>Don't overuse <code>break</code> and <code>continue</code></li>
+            </ul>
+            
+            <div class="tip">
+                <strong>💡 Zen of Python:</strong> "Flat is better than nested" - Break nested loops into functions.
+            </div>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li><code>for</code> loop is used to iterate over collections</li>
+                <li><code>while</code> loop runs while condition is true</li>
+                <li><code>break</code> terminates the loop completely</li>
+                <li><code>continue</code> skips that iteration</li>
+                <li><code>else</code> clause runs when loop completes normally</li>
+                <li><code>range()</code> generates number sequences</li>
+                <li><code>enumerate()</code> provides index + value</li>
+                <li><code>zip()</code> does parallel iteration</li>
+                <li>List comprehension is faster and more readable</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

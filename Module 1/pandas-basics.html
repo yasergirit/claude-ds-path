@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas Basics</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #dbeafe 50%, #bfdbfe 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3b82f6; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #60a5fa; }
+        h1 { color: #3b82f6; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #3b82f6; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(96, 165, 250, 0.05)); border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #3b82f6; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="numpy-operations.html" class="back-link">← Previous</a>
+                    <a href="pandas-operations.html" class="back-link">Next →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🐼 Pandas Basics</h1>
+            <p class="subtitle">Most popular Python library for data analysis</p>
+            
+            <h2>📌 What is Pandas?</h2>
+            <p><strong>Pandas</strong> is Python's most powerful library for data manipulation and analysis. It provides DataFrame and Series structures for working with tabular data.</p>
+            
+            <div class="highlight-box">
+                <h3>✨ Why Pandas?</h3>
+                <ul>
+                    <li><strong>DataFrame:</strong> SQL-like table structure</li>
+                    <li><strong>Easy data reading:</strong> CSV, Excel, JSON, SQL</li>
+                    <li><strong>Powerful selection:</strong> Row/column filtering</li>
+                    <li><strong>GroupBy:</strong> Grouping and aggregation</li>
+                    <li><strong>Merge/Join:</strong> SQL-like joins</li>
+                    <li><strong>Missing data:</strong> NaN handling</li>
+                </ul>
+            </div>
+            
+            <h2>🚀 Installation</h2>
+            <pre><code># Install via pip
+pip install pandas
+
+# Import (standard abbreviation)
+import pandas as pd
+
+# Version
+print(pd.__version__)  # 2.0.3</code></pre>
+            
+            <h2>📊 Series - 1D Data</h2>
+            <p><strong>Series</strong> is a labeled one-dimensional array. NumPy array + index.</p>
+            
+            <h3>Creating Series</h3>
+            <pre><code>import pandas as pd
+
+# From list
+s = pd.Series([10, 20, 30, 40, 50])
+print(s)
+# 0    10
+# 1    20
+# 2    30
+# 3    40
+# 4    50
+# dtype: int64
+
+# With custom index
+s = pd.Series([10, 20, 30], index=['a', 'b', 'c'])
+print(s)
+# a    10
+# b    20
+# c    30
+
+# From dict
+data = {'Alice': 85, 'Bob': 92, 'Charlie': 78}
+s = pd.Series(data)
+print(s)
+# Alice      85
+# Bob        92
+# Charlie    78</code></pre>
+            
+            <h3>Series Operations</h3>
+            <pre><code>s = pd.Series([10, 20, 30, 40], index=['a', 'b', 'c', 'd'])
+
+# Indexing
+print(s['b'])     # 20
+print(s[1])       # 20
+print(s[['a', 'c']])  # Multiple
+
+# Slicing
+print(s['a':'c'])  # a, b, c (inclusive!)
+
+# Conditional selection
+print(s[s > 25])
+# c    30
+# d    40
+
+# Mathematical operations
+print(s * 2)      # Each element * 2
+print(s + 100)    # Add 100 to each
+
+# Statistics
+print(s.sum())    # 100
+print(s.mean())   # 25.0
+print(s.std())    # 12.909...</code></pre>
+            
+            <h2>📋 DataFrame - 2D Data</h2>
+            <p><strong>DataFrame</strong> is a table structure with rows and columns. Similar to Excel/SQL table.</p>
+            
+            <h3>Creating DataFrame</h3>
+            
+            <h4>1. From Dict (Most common)</h4>
+            <pre><code># Each key is a column
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie', 'Diana'],
+    'Age': [25, 30, 35, 28],
+    'City': ['NYC', 'LA', 'Chicago', 'Boston'],
+    'Salary': [5000, 6000, 5500, 5800]
+}
+
+df = pd.DataFrame(data)
+print(df)
+#       Name  Age     City  Salary
+# 0    Alice   25      NYC    5000
+# 1      Bob   30       LA    6000
+# 2  Charlie   35  Chicago    5500
+# 3    Diana   28   Boston    5800</code></pre>
+            
+            <h4>2. From List of Lists</h4>
+            <pre><code>data = [
+    ['Alice', 25, 'NYC'],
+    ['Bob', 30, 'LA'],
+    ['Charlie', 35, 'Chicago']
+]
+
+df = pd.DataFrame(data, columns=['Name', 'Age', 'City'])
+print(df)</code></pre>
+            
+            <h4>3. From NumPy Array</h4>
+            <pre><code>import numpy as np
+
+data = np.array([[1, 2, 3],
+                 [4, 5, 6],
+                 [7, 8, 9]])
+
+df = pd.DataFrame(data, columns=['A', 'B', 'C'])
+print(df)
+#    A  B  C
+# 0  1  2  3
+# 1  4  5  6
+# 2  7  8  9</code></pre>
+            
+            <h2>🔍 DataFrame Basic Info</h2>
+            
+            <pre><code>df = pd.DataFrame({
+    'Name': ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'],
+    'Age': [25, 30, 35, 28, 32],
+    'City': ['NYC', 'LA', 'Chicago', 'Boston', 'Miami'],
+    'Salary': [5000, 6000, 5500, 5800, 6200]
+})
+
+# First 5 rows
+print(df.head())
+
+# Last 3 rows
+print(df.tail(3))
+
+# Shape (rows, columns)
+print(df.shape)  # (5, 4)
+
+# Size
+print(df.size)  # 20 (5 * 4)
+
+# Column names
+print(df.columns)
+# Index(['Name', 'Age', 'City', 'Salary'], dtype='object')
+
+# Index
+print(df.index)
+# RangeIndex(start=0, stop=5, step=1)
+
+# Data types
+print(df.dtypes)
+# Name      object
+# Age        int64
+# City      object
+# Salary     int64
+
+# General info
+df.info()
+# RangeIndex: 5 entries, 0 to 4
+# Data columns (total 4 columns):
+#  #   Column  Non-Null Count  Dtype 
+# ---  ------  --------------  ----- 
+#  0   Name    5 non-null      object
+#  1   Age     5 non-null      int64 
+#  2   City    5 non-null      object
+#  3   Salary  5 non-null      int64 
+
+# Statistical summary
+print(df.describe())
+#              Age       Salary
+# count   5.000000     5.000000
+# mean   30.000000  5700.000000
+# std     3.807887   468.187486
+# min    25.000000  5000.000000
+# 25%    28.000000  5500.000000
+# 50%    30.000000  5800.000000
+# 75%    32.000000  6000.000000
+# max    35.000000  6200.000000</code></pre>
+            
+            <h2>✂️ Column Selection</h2>
+            
+            <pre><code># Single column (returns Series)
+names = df['Name']
+print(type(names))  # <class 'pandas.core.series.Series'>
+print(names)
+
+# Multiple columns (returns DataFrame)
+selected = df[['Name', 'Salary']]
+print(type(selected))  # <class 'pandas.core.frame.DataFrame'>
+print(selected)
+
+# Dot notation (no spaces, not a keyword)
+ages = df.Age
+print(ages)</code></pre>
+            
+            <h2>📍 Row Selection: loc and iloc</h2>
+            
+            <h3>iloc - Index based (Integer location)</h3>
+            <pre><code># Single row
+print(df.iloc[0])  # First row (Series)
+
+# Multiple rows
+print(df.iloc[0:3])  # First 3 rows (0, 1, 2)
+
+# Specific rows
+print(df.iloc[[0, 2, 4]])  # Rows 0, 2, 4
+
+# Row and column (row, column)
+print(df.iloc[0, 1])  # Row 0, column 1 → Age
+
+# With slicing
+print(df.iloc[1:4, 0:2])  # Rows 1-3, columns 0-1
+#       Name  Age
+# 1      Bob   30
+# 2  Charlie   35
+# 3    Diana   28</code></pre>
+            
+            <h3>loc - Label based (Label location)</h3>
+            <pre><code># Create index with names
+df_indexed = df.set_index('Name')
+print(df_indexed)
+#          Age     City  Salary
+# Name                          
+# Alice     25      NYC    5000
+# Bob       30       LA    6000
+# Charlie   35  Chicago    5500
+# Diana     28   Boston    5800
+# Eve       32    Miami    6200
+
+# Select row by label
+print(df_indexed.loc['Alice'])
+
+# Multiple rows
+print(df_indexed.loc[['Alice', 'Charlie']])
+
+# Row and column
+print(df_indexed.loc['Alice', 'Age'])  # 25
+
+# Slice (end inclusive!)
+print(df_indexed.loc['Alice':'Charlie', ['Age', 'Salary']])
+#          Age  Salary
+# Alice     25    5000
+# Bob       30    6000
+# Charlie   35    5500</code></pre>
+            
+            <h2>🔧 Adding New Columns</h2>
+            
+            <pre><code># Constant value
+df['Department'] = 'IT'
+
+# From list
+df['Performance'] = [8, 9, 7, 8, 9]
+
+# Calculation
+df['Annual_Salary'] = df['Salary'] * 12
+
+# Conditional
+df['Seniority'] = df['Age'].apply(lambda x: 'Senior' if x > 30 else 'Junior')
+
+# From multiple columns
+df['Total_Score'] = df['Age'] + df['Performance'] * 10
+
+print(df)
+#       Name  Age     City  Salary Department  Performance  Annual_Salary Seniority  Total_Score
+# 0    Alice   25      NYC    5000         IT            8          60000    Junior          105
+# 1      Bob   30       LA    6000         IT            9          72000    Junior          120
+# 2  Charlie   35  Chicago    5500         IT            7          66000    Senior          105
+# 3    Diana   28   Boston    5800         IT            8          69600    Junior          108
+# 4      Eve   32    Miami    6200         IT            9          74400    Senior          122</code></pre>
+            
+            <h2>🗑️ Dropping Columns/Rows</h2>
+            
+            <pre><code># Drop column
+df_copy = df.copy()
+df_copy = df_copy.drop('Department', axis=1)
+# or
+df_copy = df_copy.drop(columns=['Department', 'Performance'])
+
+# Drop row
+df_copy = df.drop(0, axis=0)  # Drop row 0
+df_copy = df.drop([0, 2, 4])  # Multiple rows
+
+# inplace=True modifies original
+df.drop('Department', axis=1, inplace=True)  # Modifies df</code></pre>
+            
+            <h2>📂 File Reading/Writing</h2>
+            
+            <h3>CSV Files</h3>
+            <pre><code># Read CSV
+df = pd.read_csv('data.csv')
+
+# Custom delimiter
+df = pd.read_csv('data.txt', sep=';')
+
+# Specify index column
+df = pd.read_csv('data.csv', index_col='ID')
+
+# Read specific columns
+df = pd.read_csv('data.csv', usecols=['Name', 'Age', 'Salary'])
+
+# First n rows
+df = pd.read_csv('data.csv', nrows=100)
+
+# Encoding
+df = pd.read_csv('data.csv', encoding='utf-8')
+
+# Write CSV
+df.to_csv('output.csv', index=False)  # without index
+
+# Custom delimiter
+df.to_csv('output.txt', sep='\t', index=False)</code></pre>
+            
+            <h3>Excel Files</h3>
+            <pre><code># Read Excel (pip install openpyxl)
+df = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+
+# Multiple sheets
+dfs = pd.read_excel('data.xlsx', sheet_name=['Sheet1', 'Sheet2'])
+# returns dict: {'Sheet1': df1, 'Sheet2': df2}
+
+# Write Excel
+df.to_excel('output.xlsx', sheet_name='Data', index=False)
+
+# Multiple sheets
+with pd.ExcelWriter('output.xlsx') as writer:
+    df1.to_excel(writer, sheet_name='Page1')
+    df2.to_excel(writer, sheet_name='Page2')</code></pre>
+            
+            <h3>JSON Files</h3>
+            <pre><code># Read JSON
+df = pd.read_json('data.json')
+
+# Write JSON
+df.to_json('output.json', orient='records', indent=2)</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World Scenario</h3>
+                <p><strong>Scenario:</strong> E-commerce sales data loading and initial analysis</p>
+                <pre><code># Create sample data (in reality read from CSV)
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+n = 100
+data = {
+    'Date': pd.date_range('2024-01-01', periods=n, freq='D'),
+    'Product': np.random.choice(['Laptop', 'Phone', 'Tablet', 'Headphones'], n),
+    'Category': np.random.choice(['Electronics', 'Accessories'], n),
+    'Quantity': np.random.randint(1, 10, n),
+    'Unit_Price': np.random.randint(100, 5000, n),
+    'Customer_ID': np.random.randint(1000, 2000, n),
+    'City': np.random.choice(['NYC', 'LA', 'Chicago', 'Boston'], n)
+}
+
+df = pd.DataFrame(data)
+
+# Total sales column
+df['Total_Amount'] = df['Quantity'] * df['Unit_Price']
+
+# Initial look
+print("📊 Dataset Size:", df.shape)
+print("\n📋 First 5 Rows:")
+print(df.head())
+
+print("\n📈 Statistical Summary:")
+print(df.describe())
+
+print("\n🔍 Data Types:")
+print(df.dtypes)
+
+print("\n💰 Total Sales:", df['Total_Amount'].sum())
+print("💵 Average Order:", df['Total_Amount'].mean())
+print("🛒 Total Products:", df['Quantity'].sum())
+
+print("\n📦 Product Distribution:")
+print(df['Product'].value_counts())
+
+print("\n🏙️ City Distribution:")
+print(df['City'].value_counts())
+
+# Save to CSV
+df.to_csv('sales_data.csv', index=False)
+print("\n✅ Data saved to 'sales_data.csv'")</code></pre>
+            </div>
+            
+            <h2>💡 Best Practices</h2>
+            
+            <ul>
+                <li><strong>Use head() and info()</strong> - For initial inspection</li>
+                <li><strong>describe() for statistics</strong> - Understand data distribution</li>
+                <li><strong>Know iloc vs loc difference</strong> - Integer vs Label</li>
+                <li><strong>inplace parameter</strong> - Use carefully</li>
+                <li><strong>Use copy()</strong> - Protect original data</li>
+                <li><strong>index=False when writing</strong> - Avoid unnecessary index in CSV</li>
+                <li><strong>Chunks for large files</strong> - read_csv(chunksize=1000)</li>
+            </ul>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li><strong>Series:</strong> 1D labeled array</li>
+                <li><strong>DataFrame:</strong> 2D table structure (SQL/Excel-like)</li>
+                <li><strong>Creation:</strong> From dict, list, NumPy array</li>
+                <li><strong>Info:</strong> head(), tail(), info(), describe()</li>
+                <li><strong>Selection:</strong> [] for columns, iloc/loc for rows</li>
+                <li><strong>Files:</strong> read_csv(), to_csv(), read_excel()</li>
+                <li><strong>Operations:</strong> Add, drop, calculate columns</li>
+                <li>Pandas is the fundamental tool for data analysis</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

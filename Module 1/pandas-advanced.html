@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas Advanced</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #ffffff 0%, #dbeafe 50%, #bfdbfe 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(59, 130, 246, 0.1); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #3b82f6; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #60a5fa; }
+        h1 { color: #3b82f6; font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.8rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #3b82f6; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.3rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(96, 165, 250, 0.05)); border-left: 4px solid #3b82f6; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #3b82f6; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        table th { background: #f8fafc; font-weight: 600; color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="pandas-operations.html" class="back-link">← Previous</a>
+                    <a href="numpy-pandas-project.html" class="back-link">Next (Mini Project) →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🚀 Pandas Advanced</h1>
+            <p class="subtitle">Merge, join, concat and time series</p>
+            
+            <h2>🔗 Merge - DataFrame Joining</h2>
+            <p>SQL-like JOIN operations.</p>
+            
+            <h3>Inner Join (Intersection)</h3>
+            <pre><code>import pandas as pd
+
+# Two DataFrames
+employees = pd.DataFrame({
+    'ID': [1, 2, 3, 4],
+    'Name': ['Alice', 'Bob', 'Charlie', 'Diana'],
+    'Dept_ID': [10, 20, 10, 30]
+})
+
+departments = pd.DataFrame({
+    'Dept_ID': [10, 20, 40],
+    'Dept_Name': ['IT', 'HR', 'Finance']
+})
+
+# Inner join (default)
+merged = pd.merge(employees, departments, on='Dept_ID', how='inner')
+print(merged)
+#    ID     Name  Dept_ID Dept_Name
+# 0   1    Alice       10        IT
+# 1   3  Charlie       10        IT
+# 2   2      Bob       20        HR
+# Note: Diana (Dept_ID=30) and Finance (Dept_ID=40) missing</code></pre>
+            
+            <h3>Left, Right, Outer Join</h3>
+            <pre><code># Left join - left side complete
+left_merged = pd.merge(employees, departments, on='Dept_ID', how='left')
+print(left_merged)
+#    ID     Name  Dept_ID Dept_Name
+# 0   1    Alice       10        IT
+# 1   2      Bob       20        HR
+# 2   3  Charlie       10        IT
+# 3   4    Diana       30       NaN  # Diana's dept missing
+
+# Right join - right side complete
+right_merged = pd.merge(employees, departments, on='Dept_ID', how='right')
+print(right_merged)
+
+# Outer join - both sides complete
+outer_merged = pd.merge(employees, departments, on='Dept_ID', how='outer')
+print(outer_merged)</code></pre>
+            
+            <h3>Different Column Names</h3>
+            <pre><code>df1 = pd.DataFrame({
+    'Employee_ID': [1, 2, 3],
+    'Name': ['Alice', 'Bob', 'Charlie']
+})
+
+df2 = pd.DataFrame({
+    'ID': [1, 2, 4],
+    'Salary': [5000, 6000, 5500]
+})
+
+# Different column names
+merged = pd.merge(df1, df2, left_on='Employee_ID', right_on='ID', how='inner')
+print(merged)
+
+# Index-based with left_index and right_index
+merged = pd.merge(df1, df2, left_index=True, right_index=True, how='inner')</code></pre>
+            
+            <h2>🔄 Concat - Sequential Append</h2>
+            
+            <pre><code>df1 = pd.DataFrame({
+    'A': ['A0', 'A1', 'A2'],
+    'B': ['B0', 'B1', 'B2']
+})
+
+df2 = pd.DataFrame({
+    'A': ['A3', 'A4'],
+    'B': ['B3', 'B4']
+})
+
+# Vertical concatenation (add rows)
+result = pd.concat([df1, df2], ignore_index=True)
+print(result)
+#     A   B
+# 0  A0  B0
+# 1  A1  B1
+# 2  A2  B2
+# 3  A3  B3
+# 4  A4  B4
+
+# Horizontal concatenation (add columns)
+result = pd.concat([df1, df2], axis=1)
+print(result)
+
+# Multi-level index with keys
+result = pd.concat([df1, df2], keys=['df1', 'df2'])
+print(result)</code></pre>
+            
+            <h2>⏰ Time Series</h2>
+            
+            <h3>Date Creation</h3>
+            <pre><code># From string
+dates = pd.to_datetime(['2024-01-01', '2024-01-02', '2024-01-03'])
+print(dates)
+
+# date_range - sequential dates
+dates = pd.date_range('2024-01-01', periods=10, freq='D')  # 10 days
+print(dates)
+
+# Different frequencies
+hourly = pd.date_range('2024-01-01', periods=24, freq='H')  # Hourly
+monthly = pd.date_range('2024-01-01', periods=12, freq='M')  # Monthly
+weekly = pd.date_range('2024-01-01', periods=52, freq='W')  # Weekly</code></pre>
+            
+            <h3>DataFrame with Dates</h3>
+            <pre><code>dates = pd.date_range('2024-01-01', periods=100, freq='D')
+df = pd.DataFrame({
+    'Date': dates,
+    'Sales': np.random.randint(100, 1000, 100),
+    'Customers': np.random.randint(10, 50, 100)
+})
+
+# Set index to date
+df = df.set_index('Date')
+print(df.head())
+
+# Date features
+df['Year'] = df.index.year
+df['Month'] = df.index.month
+df['Day'] = df.index.day
+df['DayOfWeek'] = df.index.dayofweek  # Monday=0, Sunday=6
+df['DayName'] = df.index.day_name()  # 'Monday', 'Tuesday', ...
+print(df.head())</code></pre>
+            
+            <h3>Date-based Selection</h3>
+            <pre><code># Specific date
+print(df.loc['2024-01-15'])
+
+# Date range
+print(df.loc['2024-01-01':'2024-01-10'])
+
+# By month
+print(df.loc['2024-01'])  # All January
+
+# Conditional
+january = df[df.index.month == 1]
+print(january)</code></pre>
+            
+            <h3>Resample - Time Transformation</h3>
+            <pre><code># Daily → Weekly
+weekly_sales = df.resample('W')['Sales'].sum()
+print(weekly_sales)
+
+# Daily → Monthly
+monthly_avg = df.resample('M')['Sales'].mean()
+print(monthly_avg)
+
+# Multiple functions
+monthly_stats = df.resample('M').agg({
+    'Sales': ['sum', 'mean', 'max'],
+    'Customers': ['sum', 'mean']
+})
+print(monthly_stats)</code></pre>
+            
+            <h3>Rolling Window (Moving Average)</h3>
+            <pre><code># 7-day moving average
+df['Sales_MA7'] = df['Sales'].rolling(window=7).mean()
+
+# 30-day
+df['Sales_MA30'] = df['Sales'].rolling(window=30).mean()
+
+print(df[['Sales', 'Sales_MA7', 'Sales_MA30']].head(35))</code></pre>
+            
+            <h2>📊 pivot_table Advanced</h2>
+            
+            <pre><code>df = pd.DataFrame({
+    'Date': pd.date_range('2024-01-01', periods=100, freq='D'),
+    'City': np.random.choice(['NYC', 'LA', 'Chicago'], 100),
+    'Product': np.random.choice(['Laptop', 'Phone', 'Tablet'], 100),
+    'Sales': np.random.randint(1000, 5000, 100)
+})
+
+df['Month'] = df['Date'].dt.month
+df['Week'] = df['Date'].dt.isocalendar().week
+
+# Multi-index, multi-value
+pivot = df.pivot_table(
+    values='Sales',
+    index=['City', 'Product'],
+    columns='Month',
+    aggfunc=['sum', 'mean', 'count'],
+    fill_value=0,
+    margins=True  # Add total row/column
+)
+print(pivot)</code></pre>
+            
+            <h2>🔄 melt - Wide → Long Format</h2>
+            
+            <pre><code># Wide format
+wide_df = pd.DataFrame({
+    'Product': ['Laptop', 'Phone'],
+    'Jan': [1000, 1500],
+    'Feb': [1200, 1600],
+    'Mar': [1100, 1700]
+})
+print(wide_df)
+
+# Long format
+long_df = pd.melt(
+    wide_df,
+    id_vars=['Product'],
+    value_vars=['Jan', 'Feb', 'Mar'],
+    var_name='Month',
+    value_name='Sales'
+)
+print(long_df)
+#   Product Month  Sales
+# 0  Laptop   Jan   1000
+# 1   Phone   Jan   1500
+# 2  Laptop   Feb   1200
+# 3   Phone   Feb   1600
+# 4  Laptop   Mar   1100
+# 5   Phone   Mar   1700</code></pre>
+            
+            <h2>📈 Cross Tabulation</h2>
+            
+            <pre><code>df = pd.DataFrame({
+    'Gender': ['M', 'F', 'M', 'F', 'M', 'F', 'M'],
+    'Product': ['Laptop', 'Phone', 'Phone', 'Laptop', 'Tablet', 'Laptop', 'Phone'],
+    'Purchased': ['Yes', 'Yes', 'No', 'Yes', 'Yes', 'No', 'Yes']
+})
+
+# Cross tabulation
+crosstab = pd.crosstab(df['Gender'], df['Product'])
+print(crosstab)
+# Product  Laptop  Phone  Tablet
+# Gender                         
+# F             2      1       0
+# M             0      3       1
+
+# Normalize (percentage)
+crosstab_pct = pd.crosstab(df['Gender'], df['Product'], normalize='index')
+print(crosstab_pct)</code></pre>
+            
+            <div class="highlight-box">
+                <h3>🚀 Real World: E-commerce Complete Analysis</h3>
+                <pre><code>import pandas as pd
+import numpy as np
+
+# Sample data
+np.random.seed(42)
+dates = pd.date_range('2024-01-01', periods=365, freq='D')
+n = len(dates)
+
+sales_df = pd.DataFrame({
+    'Date': np.repeat(dates, 3),
+    'City': np.tile(['NYC', 'LA', 'Chicago'], n),
+    'Product': np.random.choice(['Laptop', 'Phone', 'Tablet'], n*3),
+    'Quantity': np.random.randint(1, 10, n*3),
+    'Price': np.random.randint(500, 2000, n*3)
+})
+sales_df['Revenue'] = sales_df['Quantity'] * sales_df['Price']
+
+customers_df = pd.DataFrame({
+    'City': ['NYC', 'LA', 'Chicago', 'Boston'],
+    'Population': [8_000_000, 4_000_000, 2_700_000, 700_000],
+    'Avg_Income': [75000, 70000, 65000, 80000]
+})
+
+# 1. Merge customer data
+merged = pd.merge(sales_df, customers_df, on='City', how='left')
+
+# 2. Time-based features
+merged['Month'] = merged['Date'].dt.month
+merged['Quarter'] = merged['Date'].dt.quarter
+merged['DayOfWeek'] = merged['Date'].dt.dayofweek
+
+# 3. Monthly revenue by city
+monthly_revenue = merged.groupby(['City', 'Month'])['Revenue'].sum().unstack()
+print("Monthly Revenue by City:")
+print(monthly_revenue.head())
+
+# 4. Product mix pivot
+product_mix = merged.pivot_table(
+    values='Quantity',
+    index='City',
+    columns='Product',
+    aggfunc='sum',
+    fill_value=0
+)
+print("\nProduct Mix:")
+print(product_mix)
+
+# 5. Weekly trends
+merged_indexed = merged.set_index('Date')
+weekly_sales = merged_indexed.resample('W').agg({
+    'Revenue': ['sum', 'mean'],
+    'Quantity': 'sum'
+})
+print("\nWeekly Trends (first 5 weeks):")
+print(weekly_sales.head())
+
+# 6. Rolling averages
+daily_revenue = merged.groupby('Date')['Revenue'].sum().reset_index()
+daily_revenue = daily_revenue.set_index('Date')
+daily_revenue['MA7'] = daily_revenue['Revenue'].rolling(7).mean()
+daily_revenue['MA30'] = daily_revenue['Revenue'].rolling(30).mean()
+print("\nRolling Averages (sample):")
+print(daily_revenue.tail())
+
+# 7. Revenue per capita
+city_totals = merged.groupby('City').agg({
+    'Revenue': 'sum',
+    'Population': 'first'
+})
+city_totals['Revenue_Per_Capita'] = city_totals['Revenue'] / city_totals['Population']
+print("\nRevenue Per Capita:")
+print(city_totals.sort_values('Revenue_Per_Capita', ascending=False))
+
+print("\n✅ Complete analysis finished!")</code></pre>
+            </div>
+            
+            <h2>💡 Best Practices</h2>
+            
+            <ul>
+                <li><strong>Know merge vs concat</strong> - merge: key-based, concat: index-based</li>
+                <li><strong>how parameter</strong> - inner, left, right, outer differences</li>
+                <li><strong>Use date index</strong> - For time series</li>
+                <li><strong>resample with aggregation</strong> - Time transformation</li>
+                <li><strong>pivot vs melt</strong> - Wide ↔ Long format</li>
+                <li><strong>Use crosstab</strong> - Category analysis</li>
+                <li><strong>Rolling window</strong> - For trend analysis</li>
+            </ul>
+            
+            <h2>📖 Summary</h2>
+            <ul>
+                <li><strong>merge():</strong> SQL-like JOIN operations</li>
+                <li><strong>concat():</strong> DataFrame combining</li>
+                <li><strong>Time Series:</strong> Date operations, date_range</li>
+                <li><strong>resample():</strong> Time-based aggregation</li>
+                <li><strong>rolling():</strong> Moving window</li>
+                <li><strong>pivot_table():</strong> Summary tables</li>
+                <li><strong>melt():</strong> Format transformation</li>
+                <li><strong>crosstab():</strong> Cross-tabulation</li>
+            </ul>
+            
+            <div class="tip">
+                <strong>🎯 Congratulations!</strong> You've completed Pandas advanced topics! You're now ready for real-world data analysis projects. You've learned the foundations of data science with NumPy and Pandas.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

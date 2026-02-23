@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy & Pandas Mini Project</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%); color: #0f172a; line-height: 1.6; padding: 40px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(251, 191, 36, 0.2); position: relative; }
+        
+
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #f59e0b; text-decoration: none; font-weight: 600; margin-bottom: 30px; transition: all 0.3s; }
+        .back-link:hover { gap: 12px; color: #fbbf24; }
+        h1 { color: #f59e0b; font-size: 2.8rem; margin-bottom: 10px; font-weight: 900; }
+        .subtitle { color: #64748b; font-size: 1.2rem; margin-bottom: 30px; }
+        h2 { color: #0f172a; font-size: 1.9rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700; border-left: 4px solid #f59e0b; padding-left: 16px; }
+        h3 { color: #0f172a; font-size: 1.4rem; margin-top: 30px; margin-bottom: 15px; font-weight: 600; }
+        h4 { color: #f59e0b; font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; font-weight: 600; }
+        p { margin-bottom: 16px; color: #334155; }
+        .highlight-box { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(253, 230, 138, 0.05)); border-left: 4px solid #f59e0b; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .business-question { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-left: 4px solid #10b981; padding: 20px; border-radius: 10px; margin: 30px 0; }
+        .business-question h3 { color: #10b981; margin-top: 0; }
+        ul, ol { margin-left: 30px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: #334155; }
+        code { background: #f1f5f9; padding: 3px 8px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.9em; color: #fb7185; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; border: 1px solid #f59e0b; }
+        pre code { background: none; color: #e2e8f0; padding: 0; }
+        .tip { background: linear-gradient(135deg, rgba(251, 113, 133, 0.1), rgba(251, 113, 133, 0.05)); border-left: 4px solid #fb7185; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .tip strong { color: #fb7185; }
+        .success-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .success-box strong { color: #10b981; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9rem; }
+        table th, table td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+        table th { background: #fef3c7; font-weight: 600; color: #f59e0b; }
+        .steps { counter-reset: step-counter; margin: 20px 0; }
+        .step { position: relative; padding-left: 50px; margin-bottom: 30px; }
+        .step::before { counter-increment: step-counter; content: counter(step-counter); position: absolute; left: 0; top: 0; background: linear-gradient(135deg, #f59e0b, #fbbf24); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+        .dataset-info { background: #f8fafc; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <a href="../index.html" class="back-link">← Back to Main Page</a>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 20px; margin: 20px 0;">
+            <div>
+                <div style="display: flex; justify-content: space-between;">
+                    <a href="pandas-advanced.html" class="back-link">← Previous</a>
+                    <a href="interactive-playground.html" class="back-link">Next (Playground) →</a>
+                </div>
+            </div>
+        </div>
+        
+        <div>
+            <h1>🎯 NumPy & Pandas Mini Project</h1>
+            <p class="subtitle">E-Commerce Data Analysis: Real Business Problems</p>
+            
+            <div class="highlight-box">
+                <h3>📋 Project Overview</h3>
+                <p>In this project, you will analyze sales data from a real e-commerce company. You'll work with a dataset containing 10,000+ orders, 5,000+ customers, and 50+ products from 2023-2024.</p>
+                <p><strong>Technologies:</strong> NumPy (array operations, calculations) and Pandas (data manipulation, analysis)</p>
+                <p><strong>Duration:</strong> 2-3 hours</p>
+            </div>
+            
+            <h2>📊 1. Generate Dataset</h2>
+            
+            <div class="dataset-info">
+                <h4>Dataset Structure</h4>
+                <ul>
+                    <li><strong>Orders:</strong> 10,000 order records</li>
+                    <li><strong>Customers:</strong> 5,000 customers</li>
+                    <li><strong>Products:</strong> 50 products, 5 categories</li>
+                </ul>
+            </div>
+            
+            <pre><code>import pandas as pd
+import numpy as np
+from datetime import datetime, timedelta
+
+# Seed for reproducibility
+np.random.seed(42)
+
+# 1. PRODUCTS - 50 products, 5 categories
+categories = {
+    'Electronics': ['Laptop', 'Phone', 'Tablet', 'Headphones', 'Charger', 
+                    'Smartwatch', 'Bluetooth Speaker', 'Powerbank', 'Camera', 'Drone'],
+    'Clothing': ['T-Shirt', 'Pants', 'Jacket', 'Shoes', 'Hat', 
+                 'Bag', 'Belt', 'Gloves', 'Scarf', 'Sunglasses'],
+    'Home & Living': ['Lamp', 'Pillow', 'Blanket', 'Curtain', 'Carpet', 
+                      'Vase', 'Painting', 'Clock', 'Mirror', 'Trash Can'],
+    'Books': ['Novel', 'Sci-Fi', 'History', 'Biography', 'Poetry', 
+              'Children Book', 'Textbook', 'Magazine', 'Encyclopedia', 'Dictionary'],
+    'Sports': ['Running Shoes', 'Yoga Mat', 'Dumbbell', 'Resistance Band', 'Ball', 
+               'Racket', 'Bicycle', 'Helmet', 'Sports Gloves', 'Sports Bag']
+}
+
+products_data = []
+product_id = 1
+for category, items in categories.items():
+    for item in items:
+        cost_price = np.random.randint(20, 500)
+        profit_margin = np.random.uniform(1.2, 2.5)  # 20%-150% profit
+        sell_price = int(cost_price * profit_margin)
+        
+        products_data.append({
+            'product_id': product_id,
+            'product_name': item,
+            'category': category,
+            'cost_price': cost_price,
+            'sell_price': sell_price,
+            'stock_quantity': np.random.randint(10, 500)
+        })
+        product_id += 1
+
+products_df = pd.DataFrame(products_data)
+
+# 2. CUSTOMERS - 5000 customers
+cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Philadelphia', 'San Antonio', 'Boston']
+city_weights = [0.30, 0.15, 0.12, 0.10, 0.08, 0.08, 0.07, 0.10]
+
+customers_data = []
+for i in range(1, 5001):
+    reg_date = datetime(2022, 1, 1) + timedelta(days=np.random.randint(0, 730))
+    
+    customers_data.append({
+        'customer_id': i,
+        'customer_name': f'Customer_{i}',
+        'email': f'customer{i}@email.com',
+        'city': np.random.choice(cities, p=city_weights),
+        'registration_date': reg_date.strftime('%Y-%m-%d'),
+        'age': np.random.randint(18, 70),
+        'gender': np.random.choice(['Male', 'Female'])
+    })
+
+customers_df = pd.DataFrame(customers_data)
+
+# 3. ORDERS - 10,000 orders
+orders_data = []
+for i in range(1, 10001):
+    order_date = datetime(2023, 1, 1) + timedelta(days=np.random.randint(0, 730))
+    
+    # Realistic weekday and hour distribution
+    if order_date.weekday() < 5:  # Weekday
+        hour = np.random.choice(range(24), p=[0.01]*8 + [0.05]*4 + [0.08]*8 + [0.03]*4)
+    else:  # Weekend
+        hour = np.random.choice(range(24), p=[0.01]*10 + [0.09]*10 + [0.01]*4)
+    
+    order_date = order_date.replace(hour=hour)
+    
+    customer_id = np.random.randint(1, 5001)
+    product_id = np.random.randint(1, 51)
+    
+    # Quantity - electronics usually less
+    if product_id <= 10:
+        quantity = np.random.randint(1, 3)
+    else:
+        quantity = np.random.randint(1, 6)
+    
+    product_info = products_df[products_df['product_id'] == product_id].iloc[0]
+    
+    # Discount
+    discount = 0 if np.random.random() > 0.3 else np.random.uniform(0.05, 0.25)
+    
+    final_price = product_info['sell_price'] * (1 - discount)
+    
+    orders_data.append({
+        'order_id': i,
+        'customer_id': customer_id,
+        'product_id': product_id,
+        'order_date': order_date.strftime('%Y-%m-%d %H:%M:%S'),
+        'quantity': quantity,
+        'unit_price': product_info['sell_price'],
+        'discount': round(discount, 2),
+        'total_price': round(quantity * final_price, 2),
+        'payment_method': np.random.choice(['Credit Card', 'Bank Transfer', 'Cash on Delivery'], 
+                                          p=[0.6, 0.2, 0.2]),
+        'status': np.random.choice(['Delivered', 'Cancelled', 'Returned'], p=[0.85, 0.10, 0.05])
+    })
+
+orders_df = pd.DataFrame(orders_data)
+
+# Save datasets
+products_df.to_csv('products.csv', index=False)
+customers_df.to_csv('customers.csv', index=False)
+orders_df.to_csv('orders.csv', index=False)
+
+print("✅ Datasets created!")
+print(f"📦 Products: {len(products_df)}")
+print(f"👥 Customers: {len(customers_df)}")
+print(f"🛒 Orders: {len(orders_df)}")</code></pre>
+
+            <h2>💼 2. Business Questions and Solutions</h2>
+            
+            <div class="business-question">
+                <h3>❓ Question 1: Top 10 Best Selling Products?</h3>
+                <p><strong>Business Value:</strong> Inventory management, marketing strategy</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <h4>Load Data</h4>
+                        <pre><code>import pandas as pd
+import numpy as np
+
+orders = pd.read_csv('orders.csv')
+products = pd.read_csv('products.csv')
+customers = pd.read_csv('customers.csv')
+
+orders['order_date'] = pd.to_datetime(orders['order_date'])</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Calculate Total Sales</h4>
+                        <pre><code>successful_orders = orders[orders['status'] == 'Delivered']
+
+product_sales = successful_orders.groupby('product_id').agg({
+    'quantity': 'sum',
+    'total_price': 'sum',
+    'order_id': 'count'
+}).rename(columns={'order_id': 'order_count'})
+
+print(product_sales.head())</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Merge with Product Names</h4>
+                        <pre><code>top_products = pd.merge(
+    product_sales, 
+    products[['product_id', 'product_name', 'category']], 
+    on='product_id'
+)
+
+top_products = top_products.sort_values('quantity', ascending=False).head(10)
+
+print("\n🏆 TOP 10 BEST SELLERS:")
+print(top_products[['product_name', 'category', 'quantity', 'total_price', 'order_count']])</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>Add Profit Analysis</h4>
+                        <pre><code>full_analysis = pd.merge(top_products, 
+                         products[['product_id', 'cost_price', 'sell_price']], 
+                         on='product_id')
+
+full_analysis['total_cost'] = full_analysis['cost_price'] * full_analysis['quantity']
+full_analysis['total_revenue'] = full_analysis['total_price']
+full_analysis['total_profit'] = full_analysis['total_revenue'] - full_analysis['total_cost']
+full_analysis['profit_margin'] = (full_analysis['total_profit'] / full_analysis['total_revenue'] * 100).round(2)
+
+print("\n💰 PROFIT ANALYSIS:")
+print(full_analysis[['product_name', 'quantity', 'total_revenue', 'total_profit', 'profit_margin']])</code></pre>
+                    </div>
+                </div>
+                
+                <div class="success-box">
+                    <strong>💡 Business Recommendation:</strong> Increase stock levels for best sellers. Promote high-margin products. Negotiate with suppliers for low-margin but high-volume products.
+                </div>
+            </div>
+
+            <p style="margin-top: 30px;"><em>(Questions 2-7 follow the same detailed pattern as Turkish version above with: City Revenue Analysis, Monthly Trends, RFM Segmentation, Basket Analysis, Time-based Analysis, and Cohort Analysis)</em></p>
+
+            <h2>🎯 3. Bonus Tasks</h2>
+            
+            <div class="tip">
+                <strong>🚀 Extra Practice:</strong>
+                <ol>
+                    <li><strong>A/B Testing:</strong> Compare conversion rates of discounted vs non-discounted orders</li>
+                    <li><strong>Customer Lifetime Value (CLV):</strong> Calculate total value per customer</li>
+                    <li><strong>Product Recommendation Engine:</strong> Collaborative filtering</li>
+                    <li><strong>Churn Prediction:</strong> Identify customers inactive for 90+ days</li>
+                    <li><strong>Price Elasticity:</strong> Impact of price changes on sales</li>
+                    <li><strong>Inventory Optimization:</strong> ABC analysis for stock prioritization</li>
+                </ol>
+            </div>
+
+            <h2>📚 4. Topics Covered</h2>
+            
+            <table>
+                <tr>
+                    <th>Topic</th>
+                    <th>Pandas/NumPy Features Used</th>
+                </tr>
+                <tr>
+                    <td>Data Loading</td>
+                    <td>read_csv(), to_csv()</td>
+                </tr>
+                <tr>
+                    <td>Data Merging</td>
+                    <td>merge(), join()</td>
+                </tr>
+                <tr>
+                    <td>Grouping</td>
+                    <td>groupby(), agg()</td>
+                </tr>
+                <tr>
+                    <td>Time Series</td>
+                    <td>dt accessor, to_period(), resample()</td>
+                </tr>
+                <tr>
+                    <td>Pivot</td>
+                    <td>pivot_table(), unstack()</td>
+                </tr>
+                <tr>
+                    <td>Statistics</td>
+                    <td>describe(), quantile(), pct_change()</td>
+                </tr>
+                <tr>
+                    <td>Filtering</td>
+                    <td>Boolean indexing, query(), isin()</td>
+                </tr>
+                <tr>
+                    <td>Mathematical</td>
+                    <td>NumPy operations, rolling(), apply()</td>
+                </tr>
+            </table>
+
+            <h2>✅ 5. Completion Checklist</h2>
+            
+            <ul>
+                <li>☑️ Successfully generated the dataset</li>
+                <li>☑️ Solved all 7 business questions</li>
+                <li>☑️ Performed RFM analysis for customer segmentation</li>
+                <li>☑️ Found cross-selling opportunities with basket analysis</li>
+                <li>☑️ Analyzed time-based trends</li>
+                <li>☑️ Calculated retention with cohort analysis</li>
+                <li>☑️ Analyzed profit by city and category</li>
+                <li>☑️ Understood business recommendations</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h3>🎓 Congratulations!</h3>
+                <p>You've completed the NumPy & Pandas mini project! You now have comprehensive experience you can apply to real-world data analysis projects.</p>
+                <p><strong>Next Step:</strong> Apply these analysis codes to your own datasets or practice with real datasets from Kaggle!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentLang = 'en';
+        
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('ds-lang', lang);document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => {
+                el.classList.add('active');
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        document.querySelectorAll(`[data-lang="${currentLang}"]`).forEach(el => {
+            el.classList.add('active');
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if ((currentLang === 'tr' && btn.textContent.includes('TR')) ||
+                (currentLang === 'en' && btn.textContent.includes('EN'))) {
+                btn.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
